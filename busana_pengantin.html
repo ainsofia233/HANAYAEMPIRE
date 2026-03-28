@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Busana Pengantin - Hanaya Empire</title>
+
+<!-- GOOGLE FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- FONT AWESOME FOR ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins', sans-serif;
+  background:#f7f2f8;
+  color:#3e2a3e;
+  line-height:1.6;
+  scroll-behavior: smooth;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+/* ================= NAV ================= */
+nav{
+  position:sticky;
+  top:0;
+  background:rgba(247,242,248,0.98);
+  backdrop-filter:blur(10px);
+  padding:15px 30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:100;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.brand{
+  font-family:'Playfair Display', serif;
+  font-weight:600;
+  letter-spacing:2px;
+  font-size: 1.5rem;
+  background: linear-gradient(45deg, #7a4f7a, #b084b7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Main Nav Container */
+.nav-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Default nav links styling */
+nav a{
+  text-decoration:none;
+  color:#5a3d5a;
+  margin-left:15px;
+  font-size:16px;
+  transition: color 0.3s;
+  white-space: nowrap;
+  padding: 8px 12px;
+  border-radius: 5px;
+}
+
+nav a:hover{
+  color:#b084b7;
+  background: rgba(176, 132, 183, 0.1);
+}
+
+/* Dropdown Styles */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropbtn {
+  background: none;
+  border: none;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  color: #5a3d5a;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 5px;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.dropbtn:hover {
+  color: #b084b7;
+  background: rgba(176, 132, 183, 0.1);
+}
+
+.dropbtn i {
+  margin-left: 8px;
+  font-size: 12px;
+  transition: transform 0.3s;
+}
+
+.dropdown:hover .dropbtn i {
+  transform: rotate(180deg);
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 220px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  border-radius: 10px;
+  z-index: 1;
+  top: 100%;
+  left: 0;
+  overflow: hidden;
+}
+
+.dropdown-content a {
+  color: #5a3d5a;
+  padding: 14px 20px;
+  text-decoration: none;
+  display: block;
+  border-bottom: 1px solid #f0f0f0;
+  transition: all 0.3s;
+  font-size: 15px;
+  margin: 0;
+}
+
+.dropdown-content a:last-child {
+  border-bottom: none;
+}
+
+.dropdown-content a:hover {
+  background-color: #f9f4fa;
+  color: #b084b7;
+  padding-left: 25px;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+  animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= HAMBURGER MENU ================= */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: #5a3d5a;
+  font-size: 28px;
+  cursor: pointer;
+  padding: 8px;
+  z-index: 101;
+  width: 40px;
+  height: 40px;
+  border-radius: 5px;
+  transition: all 0.3s;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-toggle:hover {
+  background: rgba(176, 132, 183, 0.1);
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 99;
+}
+
+.overlay.active {
+  display: block;
+}
+
+/* ================= PAGE HEADER ================= */
+.page-header {
+  background: linear-gradient(135deg, #e6c3eb, #d0a9d6);
+  padding: 80px 20px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path fill="%23ffffff" opacity="0.1" d="M20,0 L100,20 L80,100 L0,80 Z"/></svg>');
+  background-size: 200px;
+}
+
+.page-header-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.page-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  color: #5a3d5a;
+  margin-bottom: 15px;
+  text-shadow: 0 2px 10px rgba(90, 61, 90, 0.1);
+}
+
+.page-header p {
+  font-size: 20px;
+  color: #7a5a7a;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* ================= MAIN CONTENT ================= */
+.main-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+
+/* Category Title */
+.category-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  color: #5a3d5a;
+  margin: 40px 0 20px 0;
+  position: relative;
+  display: inline-block;
+}
+
+.category-title::after {
+  content: '';
+  position: absolute;
+  width: 80px;
+  height: 3px;
+  background: #b084b7;
+  bottom: -8px;
+  left: 0;
+  border-radius: 2px;
+}
+
+/* Horizontal scroll gallery */
+.scroll-gallery {
+  display: flex;
+  overflow-x: auto;
+  gap: 20px;
+  padding: 10px 0 20px 0;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #b084b7 #f0e0f2;
+}
+
+.scroll-gallery::-webkit-scrollbar {
+  height: 8px;
+}
+
+.scroll-gallery::-webkit-scrollbar-track {
+  background: #f0e0f2;
+  border-radius: 10px;
+}
+
+.scroll-gallery::-webkit-scrollbar-thumb {
+  background: #b084b7;
+  border-radius: 10px;
+}
+
+.scroll-gallery::-webkit-scrollbar-thumb:hover {
+  background: #9a6ca0;
+}
+
+.gallery-item {
+  flex: 0 0 auto;
+  width: 280px;
+  height: 380px;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+  border: 2px solid white;
+}
+
+.gallery-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+/* Image Modal */
+.image-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-content {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.close-modal {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: white;
+  font-size: 50px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.3s;
+  z-index: 1001;
+}
+
+.close-modal:hover {
+  color: #b084b7;
+}
+
+/* ========== TELEGRAM CATEGORY BUTTON ========== */
+.telegram-cat-btn {
+  display: inline-flex;
+  align-items: center;
+  background-color: #0088cc;
+  color: white;
+  padding: 10px 24px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  margin: 10px 0 20px;
+  transition: background-color 0.3s, transform 0.2s;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,136,204,0.2);
+}
+
+.telegram-cat-btn i {
+  margin-right: 10px;
+  font-size: 20px;
+}
+
+.telegram-cat-btn:hover {
+  background-color: #0077b3;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,136,204,0.3);
+}
+
+/* ========== CONTACT REFERENCE SECTION ========== */
+.contact-reference {
+  margin-top: 80px;
+  text-align: center;
+  background: #f0e4f2;
+  border-radius: 30px;
+  padding: 60px 40px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+}
+
+.contact-reference h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  color: #5a3d5a;
+  margin-bottom: 20px;
+}
+
+.contact-reference p {
+  font-size: 20px;
+  color: #6a4a6a;
+  margin-bottom: 40px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.reference-buttons {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.ref-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 20px 50px;
+  border-radius: 60px;
+  font-size: 24px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s;
+  min-width: 280px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.ref-btn i {
+  font-size: 32px;
+}
+
+.whatsapp-ref {
+  background: #25D366;
+  color: white;
+}
+
+.whatsapp-ref:hover {
+  background: #1da851;
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(37, 211, 102, 0.4);
+}
+
+.telegram-ref {
+  background: #0088cc;
+  color: white;
+}
+
+.telegram-ref:hover {
+  background: #0077b3;
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 136, 204, 0.4);
+}
+
+/* ================= FOOTER ================= */
+footer{
+  text-align:center;
+  padding:40px 15px;
+  background:#ede3ef;
+  font-size:16px;
+  color:#6a4a6a;
+  margin-top: 60px;
+}
+
+footer .social-icons {
+  margin-bottom: 20px;
+}
+
+footer .social-icons a {
+  display: inline-block;
+  color: #6a4a6a;
+  margin: 0 15px;
+  font-size: 24px;
+  transition: color 0.3s;
+}
+
+footer .social-icons a:hover {
+  color: #b084b7;
+}
+
+/* ================= FIX AUTO ZOOM ON IMAGE CLICK ================= */
+.gallery-item,
+.gallery-item img {
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width: 1024px){
+  nav {
+    padding: 15px 20px;
+  }
+  .nav-container {
+    gap: 8px;
+  }
+  nav a {
+    margin-left: 12px;
+    font-size: 15px;
+  }
+  .dropbtn {
+    font-size: 15px;
+    padding: 7px 10px;
+  }
+  .brand {
+    font-size: 1.4rem;
+  }
+  .page-header h1 {
+    font-size: 40px;
+  }
+  /* Mobile nav */
+  .menu-toggle {
+    display: flex;
+  }
+  .nav-container {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 85%;
+    max-width: 400px;
+    height: 100vh;
+    background: white;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 80px 25px 30px;
+    box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+    transition: right 0.4s ease;
+    overflow-y: auto;
+    gap: 0;
+    z-index: 100;
+  }
+  .nav-container.active {
+    right: 0;
+  }
+  nav a, .dropdown {
+    width: 100%;
+    margin: 0 0 10px 0;
+    padding: 0;
+  }
+  nav a {
+    display: block;
+    padding: 16px 18px;
+    background: #f9f4fa;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-size: 17px;
+    text-align: left;
+    border-left: 4px solid #b084b7;
+  }
+  .dropbtn {
+    width: 100%;
+    justify-content: space-between;
+    padding: 16px 18px;
+    background: #f9f4fa;
+    border-radius: 10px;
+    font-size: 17px;
+    text-align: left;
+    border-left: 4px solid #b084b7;
+  }
+  .dropdown-content {
+    position: static;
+    width: 100%;
+    box-shadow: none;
+    border-radius: 8px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    border: 1px solid #f0f0f0;
+    display: none;
+    background: #fefcff;
+  }
+  .dropdown-content a {
+    padding: 14px 18px;
+    font-size: 16px;
+    border-left: 4px solid #d0a9d6;
+  }
+  .dropdown.active .dropdown-content {
+    display: block;
+  }
+}
+
+@media(max-width: 768px){
+  .menu-toggle {
+    display: flex;
+  }
+  .page-header h1 {
+    font-size: 34px;
+  }
+  .page-header p {
+    font-size: 18px;
+  }
+  .gallery-item {
+    width: 220px;
+    height: 300px;
+  }
+  .reference-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  .ref-btn {
+    width: 100%;
+    max-width: 350px;
+    padding: 18px 30px;
+    font-size: 20px;
+  }
+  .contact-reference h3 {
+    font-size: 30px;
+  }
+}
+
+@media(max-width: 640px){
+  .page-header {
+    padding: 60px 15px 40px;
+  }
+  .page-header h1 {
+    font-size: 32px;
+  }
+  .category-title {
+    font-size: 28px;
+  }
+  .gallery-item {
+    width: 180px;
+    height: 260px;
+  }
+  .contact-reference {
+    padding: 40px 20px;
+  }
+}
+
+@media(max-width: 480px){
+  .page-header h1 {
+    font-size: 28px;
+  }
+  .brand {
+    font-size: 1.3rem;
+  }
+  nav {
+    padding: 15px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Image Modal -->
+<div id="imageModal" class="image-modal">
+  <span class="close-modal">&times;</span>
+  <img class="modal-content" id="modalImage" alt="Busana Pengantin">
+</div>
+
+<!-- NAV (same structure as pelamin page) -->
+<nav>
+  <div class="brand">HANAYA EMPIRE</div>
+  
+  <button class="menu-toggle" id="menuToggle">
+    <i class="fas fa-bars"></i>
+  </button>
+  
+  <div class="overlay" id="overlay"></div>
+
+  <div class="nav-container" id="navContainer">
+    <a href="index.html">Home</a>
+    
+    <div class="dropdown" id="pelaminDropdown">
+      <button class="dropbtn">Catalogue Set Pelamin <i class="fas fa-chevron-down"></i></button>
+      <div class="dropdown-content">
+        <a href="pelamin_ekslusif.html">Pelamin Eksklusif</a>
+        <a href="pelamin_tunang.html">Pelamin Tunang</a>
+        <a href="pelamin_mini.html">Pelamin Mini</a>
+        <a href="pelamin_klasik.html">Pelamin Klasik</a>
+        <a href="backdrop_akikah.html">Backdrop Akikah</a>
+      </div>
+    </div>
+    
+    <!-- Active link (current page) -->
+    <a href="busana_pengantin.html" style="background: rgba(176, 132, 183, 0.2); color: #7a4f7a;">Busana Pengantin</a>
+
+    <div class="dropdown" id="desertDropdown">
+      <button class="dropbtn">Desert Table & Makan Beradab <i class="fas fa-chevron-down"></i></button>
+      <div class="dropdown-content">
+        <a href="desert_table.html">Desert Table & Desert Choices</a>
+        <a href="makan_beradab.html">Makan Beradab</a>
+      </div>
+    </div>
+    
+    <div class="dropdown" id="hantaranDropdown">
+      <button class="dropbtn">Hantaran & Bunga Telur<i class="fas fa-chevron-down"></i></button>
+      <div class="dropdown-content">
+        <a href="dulang_hantaran.html">Hantaran Lengkap</a>
+        <a href="bunga_telur.html">Bunga Telur</a>
+      </div>
+    </div>
+    
+    <a href="khemah.html">Khemah</a>
+    <a href="candywall.html">Candywall</a>
+    <a href="makeup.html">Makeup</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<header class="page-header">
+  <div class="page-header-content">
+    <h1>Busana Pengantin</h1>
+    <p>Koleksi eksklusif busana pengantin modern & tradisional • Gambar rujukan sahaja</p>
+  </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+
+  <!-- CATEGORY 1: BUSANA AKAD NIKAH -->
+  <h2 class="category-title"> Busana Akad Nikah</h2>
+  <div class="scroll-gallery">
+    
+    <div class="gallery-item" onclick="openModal('BAJU/nikah11.jpg')">
+      <img src="BAJU/nikah11.jpg" alt="Busana Nikah 1">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/nikah8.jpg')">
+      <img src="BAJU/nikah8.jpg" alt="Busana Nikah 2">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/nikah12.jpg')">
+      <img src="BAJU/nikah12.jpg" alt="Busana Nikah 3">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/nikah15.jpg')">
+      <img src="BAJU/nikah15.jpg" alt="Busana Nikah 4">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/nikah 9.jpg')">
+      <img src="BAJU/nikah 9.jpg" alt="Busana Nikah 5">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/nikah10.jpg')">
+      <img src="BAJU/nikah10.jpg" alt="Busana Nikah 6">
+    </div>
+     <div class="gallery-item" onclick="openModal('BAJU/nikah 6.jpg')">
+      <img src="BAJU/nikah 6.jpg" alt="Busana Nikah 7">
+    </div>
+     <div class="gallery-item" onclick="openModal('BAJU/nikah13.jpg')">
+      <img src="BAJU/nikah13.jpg" alt="Busana Nikah 8">
+    </div>
+     <div class="gallery-item" onclick="openModal('BAJU/nikah16.jpg')">
+      <img src="BAJU/nikah16.jpg" alt="Busana Nikah 9">
+    </div>
+     <div class="gallery-item" onclick="openModal('BAJU/nikah17.jpg')">
+      <img src="BAJU/nikah17.jpg" alt="Busana Nikah 10">
+    </div>
+    <!-- tambah lagi jika perlu -->
+  </div>
+  <!-- Telegram button for this category -->
+  <div>
+    <a href="https://t.me/+-oZtVMAdqVtmZTBl" class="telegram-cat-btn" target="_blank"><i class="fab fa-telegram"></i> lihat lagi koleksi</a>
+  </div>
+
+  <!-- CATEGORY 2: BUSANA MAROON -->
+  <h2 class="category-title">Busana Maroon</h2>
+  <div class="scroll-gallery">
+    <div class="gallery-item" onclick="openModal('BAJU/marron1.jpg')">
+      <img src="BAJU/marron1.jpg" alt="Busana Bersanding 1">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/marron2.jpg')">
+      <img src="BAJU/marron2.jpg" alt="Busana Bersanding 2">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/maroon3.jpg')">
+      <img src="BAJU/maroon3.jpg" alt="Busana Bersanding 3">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/maroon4.jpg')">
+      <img src="BAJU/maroon4.jpg" alt="Busana Bersanding 4">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/mrn_5.jpg')">
+      <img src="BAJU/mrn_5.jpg" alt="Busana Bersanding 5">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/maroon6.jpg')">
+      <img src="BAJU/maroon6.jpg" alt="Busana Bersanding 6">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/maroon7.jpg')">
+      <img src="BAJU/maroon7.jpg" alt="Busana Bersanding 6">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/maroon8.jpg')">
+      <img src="BAJU/maroon8.jpg" alt="Busana Bersanding 6">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/maroon9.jpg')">
+      <img src="BAJU/maroon9.jpg" alt="Busana Bersanding 6">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/maroon_10.jpg')">
+      <img src="BAJU/maroon_10.jpg" alt="Busana Bersanding 6">
+    </div>
+  </div>
+  <!-- Telegram button -->
+  <div>
+    <a href="https://t.me/+DRZRj0D7Yeg4YWI1" class="telegram-cat-btn" target="_blank"><i class="fab fa-telegram"></i> lihat lagi koleksi</a>
+  </div>
+
+  <!-- CATEGORY 3: BUSANA SANTAI BABY BLUE -->
+  <h2 class="category-title">Busana Baby Blue</h2>
+  <div class="scroll-gallery">
+    <div class="gallery-item" onclick="openModal('BAJU/bbayblue_1.jpg')">
+      <img src="BAJU/bbayblue_1.jpg" alt="Busana baby blue 1">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/babyblue_2.jpg')">
+      <img src="BAJU/babyblue_2.jpg" alt="Busana Santai 2">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/babyblue_3.jpg')">
+      <img src="BAJU/babyblue_3.jpg" alt="Busana Santai 3">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/babyblue_4.jpg')">
+      <img src="BAJU/babyblue_4.jpg" alt="Busana Santai 4">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/babyblue_5.jpg')">
+      <img src="BAJU/babyblue_5.jpg" alt="Busana Santai 5">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/bbayblue_13.jpg')">
+      <img src="BAJU/bbayblue_13.jpg" alt="Busana Santai 6">
+    </div>
+     <div class="gallery-item" onclick="openModal('BAJU/babyblue_7.jpg')">
+      <img src="BAJU/babyblue_7.jpg" alt="Busana Santai 7">
+    </div>
+     <div class="gallery-item" onclick="openModal('BAJU/babyblue_8.jpg')">
+      <img src="BAJU/babyblue_8.jpg" alt="Busana Santai 8">
+    </div>
+     <div class="gallery-item" onclick="openModal('BAJU/babyblue_9.jpg')">
+      <img src="BAJU/babyblue_9.jpg" alt="Busana Santai 9">
+    </div>
+     <div class="gallery-item" onclick="openModal('BAJU/babyblue_12.jpg')">
+      <img src="BAJU/babyblue_12.jpg" alt="Busana Santai 10">
+    </div>
+  </div>
+  <!-- Telegram button -->
+  <div>
+    <a href="https://t.me/+4Zip5x21EytiNDc1" class="telegram-cat-btn" target="_blank"><i class="fab fa-telegram"></i> lihat lagi koleksi</a>
+  </div>
+
+
+  <!-- CATEGORY 4: BUSANA NAVY BLUE -->
+  <h2 class="category-title">Busana Navy Blue</h2>
+  <div class="scroll-gallery">
+    <div class="gallery-item" onclick="openModal('BAJU/navyblue_1.jpg')">
+      <img src="BAJU/navyblue_1.jpg" alt="Busana Santai 1">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/navyblue_2.jpg')">
+      <img src="BAJU/navyblue_2.jpg" alt="Busana Santai 2">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/navyblue_4.jpg')">
+      <img src="BAJU/navyblue_4.jpg" alt="Busana Santai 3">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/navyblue_3.jpg')">
+      <img src="BAJU/navyblue_3.jpg" alt="Busana Santai 4">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/navyblue_6.jpg')">
+      <img src="BAJU/navyblue_6.jpg" alt="Busana Santai 5">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/navyblue_7.jpg')">
+      <img src="BAJU/navyblue_7.jpg" alt="Busana Santai 6">
+    </div>
+     <div class="gallery-item" onclick="openModal('BAJU/navyblue_8.jpg')">
+      <img src="BAJU/navyblue_8.jpg" alt="Busana Santai 7">
+    </div>
+     <div class="gallery-item" onclick="openModal('BAJU/navyblue_9.jpg')">
+      <img src="BAJU/navyblue_9.jpg" alt="Busana Santai 8">
+    </div>
+     <div class="gallery-item" onclick="openModal('BAJU/navyblue_10.jpg')">
+      <img src="BAJU/navyblue_10.jpg" alt="Busana Santai 9">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/navyblue_11.jpg')">
+      <img src="BAJU/navyblue_11.jpg" alt="Busana Santai 10">
+    </div>
+  </div>
+  <!-- Telegram button -->
+  <div>
+    <a href="https://t.me/+Y3IG4GIUMitlNjM1" class="telegram-cat-btn" target="_blank"><i class="fab fa-telegram"></i> lihat lagi koleksi</a>
+  </div>
+
+
+
+  <!-- CATEGORY 3: BUSANA PURPLE -->
+  <h2 class="category-title">Busana Pink & Purple</h2>
+  <div class="scroll-gallery">
+    <div class="gallery-item" onclick="openModal('BAJU/pink_1.jpg')">
+      <img src="BAJU/pink_1.jpg" alt="Busana Santai 1">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/pink_4.jpg')">
+      <img src="BAJU/pink_4.jpg" alt="Busana Santai 2">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/pink_3.jpg')">
+      <img src="BAJU/pink_3.jpg" alt="Busana Santai 3">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/pink_6.jpg')">
+      <img src="BAJU/pink_6.jpg" alt="Busana Santai 4">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/pink_5.jpg')">
+      <img src="BAJU/pink_5.jpg" alt="Busana Santai 5">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/purple_1.jpg')">
+      <img src="BAJU/purple_1.jpg" alt="Busana Santai 6">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/purple_5.jpg')">
+      <img src="BAJU/purple_5.jpg" alt="Busana Santai 7">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/purple_3.jpg')">
+      <img src="BAJU/purple_3.jpg" alt="Busana Santai 8">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/purple_4.jpg')">
+      <img src="BAJU/purple_4.jpg" alt="Busana Santai 9">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/purple_6.jpg')">
+      <img src="BAJU/purple_6.jpg" alt="Busana Santai 10">
+    </div>
+  </div>
+  <!-- Telegram button -->
+  <div>
+    <a href="https://t.me/+Gyl4JE59zQAwZjM1" class="telegram-cat-btn" target="_blank"><i class="fab fa-telegram"></i> lihat lagi koleksi</a>
+  </div>
+
+
+  <!-- CATEGORY 3: BUSANA SANTAI NUDE & CREAM-->
+  <h2 class="category-title">Busana Nude & Cream</h2>
+  <div class="scroll-gallery">
+    <div class="gallery-item" onclick="openModal('BAJU/nude_1.jpg')">
+       <img src="BAJU/nude_1.jpg" alt="Busana Santai 1">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/nude_2.jpg')">
+      <img src="BAJU/nude_2.jpg" alt="Busana Santai 2">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/nude_3.jpg')">
+      <img src="BAJU/nude_3.jpg" alt="Busana Santai 3">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/nude_4.jpg')">
+      <img src="BAJU/nude_4.jpg" alt="Busana Santai 4">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/nude_5.jpg')">
+      <img src="BAJU/nude_5.jpg" alt="Busana Santai 5">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/cream_1.jpg')">
+      <img src="BAJU/cream_1.jpg" alt="Busana Santai 6">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/cream_2.jpg')">
+      <img src="BAJU/cream_2.jpg" alt="Busana Santai 7">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/cream_3.jpg')">
+      <img src="BAJU/cream_3.jpg" alt="Busana Santai 8">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/cream_4.jpg')">
+      <img src="BAJU/cream_4.jpg" alt="Busana Santai 9">
+    </div>
+  </div>
+  <!-- Telegram button -->
+  <div>
+    <a href="https://t.me/+1wUTk1BEEWAwOTdl" class="telegram-cat-btn" target="_blank"><i class="fab fa-telegram"></i> lihat lagi koleksi</a>
+  </div>
+
+
+  <!-- CATEGORY 3: BUSANA SANTAI WHITE  & GREY-->
+  <h2 class="category-title">Busana White & Grey</h2>
+  <div class="scroll-gallery">
+     <div class="gallery-item" onclick="openModal('BAJU/grey_1.jpg')">
+       <img src="BAJU/grey_1.jpg" alt="Busana Santai 1">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/grey_2.jpg')">
+      <img src="BAJU/grey_2.jpg" alt="Busana Santai 2">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/grey_3.jpg')">
+      <img src="BAJU/grey_3.jpg" alt="Busana Santai 3">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/grey_4.jpg')">
+      <img src="BAJU/grey_4.jpg" alt="Busana Santai 4">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/grey_5.jpg')">
+      <img src="BAJU/grey_5.jpg" alt="Busana Santai 5">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/grey_6.jpg')">
+      <img src="BAJU/grey_6.jpg" alt="Busana Santai 6">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/grey_7.jpg')">
+      <img src="BAJU/grey_7.jpg" alt="Busana Santai 7"> 
+    </div>
+  </div>
+  <!-- Telegram button -->
+  <div>
+    <a href="https://t.me/+y4pla4FvVPIxMGE1" class="telegram-cat-btn" target="_blank"><i class="fab fa-telegram"></i> lihat lagi koleksi</a>
+  </div>
+
+
+  <!-- CATEGORY 3: BUSANA SANTAI YELLOW -->
+  <h2 class="category-title">Busana Yellow</h2>
+  <div class="scroll-gallery">
+   <div class="gallery-item" onclick="openModal('BAJU/yellow_1.jpg')">
+       <img src="BAJU/yellow_1.jpg" alt="Busana Santai 1">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/yellow_2.jpg')">
+      <img src="BAJU/yellow_2.jpg" alt="Busana Santai 2">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/yellow_3.jpg')">
+      <img src="BAJU/yellow_3.jpg" alt="Busana Santai 3">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/yellow_4.jpg')">
+      <img src="BAJU/yellow_4.jpg" alt="Busana Santai 4">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/yellow_5.jpg')">
+      <img src="BAJU/yellow_5.jpg" alt="Busana Santai 5">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/yellow_6.jpg')">
+      <img src="BAJU/yellow_6.jpg" alt="Busana Santai 6">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/yellow_7.jpg')">
+      <img src="BAJU/yellow_7.jpg" alt="Busana Santai 7">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/yellow_8.jpg')">
+      <img src="BAJU/yellow_8.jpg" alt="Busana Santai 8">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/yellow_9.jpg')">
+      <img src="BAJU/yellow_9.jpg" alt="Busana Santai 9">
+    </div>
+  </div>
+  <!-- Telegram button -->
+  <div>
+    <a href="https://t.me/+4oPpYkHsgIgzYTA1" class="telegram-cat-btn" target="_blank"><i class="fab fa-telegram"></i> lihat lagi koleksi</a>
+  </div>
+
+
+  <!-- CATEGORY 3: BUSANA SANTAI BROWN -->
+  <h2 class="category-title">Busana Brown</h2>
+  <div class="scroll-gallery">
+    <div class="gallery-item" onclick="openModal('BAJU/brown_1.jpg')">
+       <img src="BAJU/brown_1.jpg" alt="Busana Santai 1">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/brown_2.jpg')">
+      <img src="BAJU/brown_2.jpg" alt="Busana Santai 2">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/brown_3.jpg')">
+      <img src="BAJU/brown_3.jpg" alt="Busana Santai 3">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/brown_4.jpg')">
+      <img src="BAJU/brown_4.jpg" alt="Busana Santai 4">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/brown_5.jpg')">
+      <img src="BAJU/brown_5.jpg" alt="Busana Santai 5">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/brown_6.jpg')">
+      <img src="BAJU/brown_6.jpg" alt="Busana Santai 6">
+    </div>
+  </div>
+  <!-- Telegram button -->
+  <div>
+    <a href="https://t.me/+Fl3MGc-oDiZlNmRl" class="telegram-cat-btn" target="_blank"><i class="fab fa-telegram"></i> lihat lagi koleksi</a>
+  </div>
+
+
+  <!-- CATEGORY 3: BUSANA SANTAI GREEN -->
+  <h2 class="category-title">Busana Green</h2>
+  <div class="scroll-gallery">
+    <div class="gallery-item" onclick="openModal('BAJU/green_1.jpg')">
+       <img src="BAJU/green_1.jpg" alt="Busana Santai 1">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/green_2.jpg')">
+      <img src="BAJU/green_2.jpg" alt="Busana Santai 2">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/green_3.jpg')">
+      <img src="BAJU/green_3.jpg" alt="Busana Santai 3">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/green_4.jpg')">
+      <img src="BAJU/green_4.jpg" alt="Busana Santai 4">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/green_5.jpg')">
+      <img src="BAJU/green_5.jpg" alt="Busana Santai 5">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/green_6.jpg')">
+      <img src="BAJU/green_6.jpg" alt="Busana Santai 6">
+    </div>
+  </div>
+  <!-- Telegram button -->
+  <div>
+    <a href="https://t.me/+C05RVUGqvIJmZjQ1" class="telegram-cat-btn" target="_blank"><i class="fab fa-telegram"></i> lihat lagi koleksi</a>
+  </div>
+
+
+  <!-- CATEGORY 3: BUSANA SANTAI BLACK -->
+  <h2 class="category-title">Busana Black</h2>
+  <div class="scroll-gallery">
+    <div class="gallery-item" onclick="openModal('BAJU/black_1.jpg')">
+       <img src="BAJU/black_1.jpg" alt="Busana Santai 1">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/black_2.jpg')">
+      <img src="BAJU/black_2.jpg" alt="Busana Santai 2">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/black_3.jpg')">
+      <img src="BAJU/black_3.jpg" alt="Busana Santai 3">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/black_4.jpg')">
+      <img src="BAJU/black_4.jpg" alt="Busana Santai 4">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/black_5.jpg')">
+      <img src="BAJU/black_5.jpg" alt="Busana Santai 5">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/black_6.jpg')">
+      <img src="BAJU/black_6.jpg" alt="Busana Santai 6">
+    </div>
+     <div class="gallery-item" onclick="openModal('BAJU/black_8.jpg')">
+      <img src="BAJU/black_8.jpg" alt="Busana Santai 7">
+    </div>
+  </div>
+  <!-- Telegram button -->
+  <div>
+    <a href="https://t.me/+wnblbyFDm-o0ODFl" class="telegram-cat-btn" target="_blank"><i class="fab fa-telegram"></i> lihat lagi koleksi</a>
+  </div>
+
+  <!-- CATEGORY 3: BUSANA PRINCESS  & GOWN -->
+  <h2 class="category-title">Busana Princess Dress & Gown</h2>
+  <div class="scroll-gallery">
+    <div class="gallery-item" onclick="openModal('BAJU/gown_1.jpg')">
+       <img src="BAJU/gown_1.jpg" alt="Busana Santai 1">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/gown_10.jpg')">
+      <img src="BAJU/gown_10.jpg" alt="Busana Santai 2">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/gown_8.jpg')">
+      <img src="BAJU/gown_8.jpg" alt="Busana Santai 3">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/gown_3.jpg')">
+      <img src="BAJU/gown_3.jpg" alt="Busana Santai 4">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/gown_11.jpg')">
+      <img src="BAJU/gown_11.jpg" alt="Busana Santai 5">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/gown_13.jpg')">
+      <img src="BAJU/gown_13.jpg" alt="Busana Santai 6">
+    </div>
+     <div class="gallery-item" onclick="openModal('BAJU/gown_14.jpg')">
+      <img src="BAJU/gown_14.jpg" alt="Busana Santai 7">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/gown_7.jpg')">
+      <img src="BAJU/gown_7.jpg" alt="Busana Santai 8">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/gown_4.jpg')">
+      <img src="BAJU/gown_4.jpg" alt="Busana Santai 9">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/gown_9.jpg')">
+      <img src="BAJU/gown_9.jpg" alt="Busana Santai 10">
+    </div>
+  </div>
+  <!-- Telegram button -->
+  <div>
+    <a href="https://t.me/+47mnXqWmgwQ1NDJl" class="telegram-cat-btn" target="_blank"><i class="fab fa-telegram"></i> lihat lagi koleksi</a>
+  </div>
+
+   <!-- CATEGORY 3: BUSANA TRADISIONAL KEBAYA & KURUNG -->
+  <h2 class="category-title">Busana Tradisional Kebaya & Kurung</h2>
+  <div class="scroll-gallery">
+    <div class="gallery-item" onclick="openModal('BAJU/t_1.jpg')">
+       <img src="BAJU/t_1.jpg" alt="Busana Santai 1">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/t_2.jpg')">
+      <img src="BAJU/t_2.jpg" alt="Busana Santai 2">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/t_3.jpg')">
+      <img src="BAJU/t_3.jpg" alt="Busana Santai 3">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/t_5.jpg')">
+      <img src="BAJU/t_5.jpg" alt="Busana Santai 4">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/t_6.jpg')">
+      <img src="BAJU/t_6.jpg" alt="Busana Santai 5">
+    </div>
+     <div class="gallery-item" onclick="openModal('BAJU/t_7.jpg')">
+      <img src="BAJU/t_7.jpg" alt="Busana Santai 6">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/t_8.jpg')">
+      <img src="BAJU/t_8.jpg" alt="Busana Santai 7">
+    </div>
+  </div>
+  <!-- Telegram button -->
+  <div>
+    <a href="https://t.me/+gaU5OUQm6KNmNWNl" class="telegram-cat-btn" target="_blank"><i class="fab fa-telegram"></i> lihat lagi koleksi</a>
+  </div>
+
+   <!-- CATEGORY 3: BUSANA DESIGN SONGKET & BARU -->
+  <h2 class="category-title"> Design Songket Busana Exclusive & Terkini</h2>
+  <div class="scroll-gallery">
+    <div class="gallery-item" onclick="openModal('BAJU/baru_11.jpg')">
+       <img src="BAJU/baru_11.jpg" alt="Busana Santai 1">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/baru_1.jpg')">
+      <img src="BAJU/baru_1.jpg" alt="Busana Santai 2">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/baru_12.jpg')">
+      <img src="BAJU/baru_12.jpg" alt="Busana Santai 3">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/baru_2.jpg')">
+      <img src="BAJU/baru_2.jpg" alt="Busana Santai 4">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/baru_3.jpg')">
+      <img src="BAJU/baru_3.jpg" alt="Busana Santai 5">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/baru_4.jpg')">
+      <img src="BAJU/baru_4.jpg" alt="Busana Santai 6">
+    </div>
+     <div class="gallery-item" onclick="openModal('BAJU/baru_5.jpg')">
+      <img src="BAJU/baru_5.jpg" alt="Busana Santai 7">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/baru_9.jpg')">
+      <img src="BAJU/baru_9.jpg" alt="Busana Santai 9">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/baru_10.jpg')">
+      <img src="BAJU/baru_10.jpg" alt="Busana Santai 10">
+    </div>
+  </div>
+  <!-- Telegram button -->
+  <div>
+    <a href="https://t.me/BusanaExc2024ShaPrimadona" class="telegram-cat-btn" target="_blank"><i class="fab fa-telegram"></i> lihat lagi koleksi</a>
+  </div>
+
+
+   <!-- CATEGORY 3: BUSANA SUIT / COAT / TUXEDON -->
+  <h2 class="category-title">Suit / Coat / Tuxedo</h2>
+  <div class="scroll-gallery">
+    <div class="gallery-item" onclick="openModal('BAJU/suit_1.jpg')">
+       <img src="BAJU/suit_1.jpg" alt="Busana Santai 1">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/suit_2.jpg')">
+      <img src="BAJU/suit_2.jpg" alt="Busana Santai 2">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/suit_3.jpg')">
+      <img src="BAJU/suit_3.jpg" alt="Busana Santai 3">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/suit_4.jpg')">
+      <img src="BAJU/suit_4.jpg" alt="Busana Santai 4">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/suit_5.jpg')">
+      <img src="BAJU/suit_5.jpg" alt="Busana Santai 5">
+    </div>
+    <div class="gallery-item" onclick="openModal('BAJU/suit_6.jpg')">
+      <img src="BAJU/suit_6.jpg" alt="Busana Santai 6">
+    </div>
+  </div>
+  <!-- Telegram button -->
+  <div>
+    <a href="https://t.me/+67ji9zuQcyEyY2M9" class="telegram-cat-btn" target="_blank"><i class="fab fa-telegram"></i> lihat lagi koleksi</a>
+  </div>
+
+  <!-- CONTACT REFERENCE SECTION (WhatsApp & Telegram) -->
+  <section class="contact-reference">
+    <h3>Gambar Rujukan Sahaja</h3>
+    <p>Koleksi di atas adalah contoh rujukan. Untuk pertanyaan, tempahan atau sebagainya, hubungi kami segera.</p>
+    <div class="reference-buttons">
+      <a href="https://wa.me/60132169055?text=Saya%20ingin%20menempah%20koleksi%20Busana%20Pengantin%20Hanaya%20Empire" target="_blank" class="ref-btn whatsapp-ref">
+        <i class="fab fa-whatsapp"></i> WhatsApp
+      </a>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 Hanaya Empire. All Rights Reserved.
+  <p style="margin-top: 15px; font-size: 16px;">Crafting memorable moments since 2020</p>
+</footer>
+
+<script>
+// Image Modal Functions (same as original)
+function openModal(imageSrc) {
+  const modal = document.getElementById('imageModal');
+  const modalImg = document.getElementById('modalImage');
+  modalImg.src = imageSrc;
+  modal.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('imageModal').style.display = 'none';
+  document.body.style.overflow = 'auto';
+}
+
+document.querySelector('.close-modal').addEventListener('click', closeModal);
+document.getElementById('imageModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModal();
+});
+
+// Mobile Navigation (copied from original with adjustments)
+const menuToggle = document.getElementById('menuToggle');
+const navContainer = document.getElementById('navContainer');
+const overlay = document.getElementById('overlay');
+
+menuToggle.addEventListener('click', function(e) {
+  e.stopPropagation();
+  navContainer.classList.toggle('active');
+  overlay.classList.toggle('active');
+  document.body.style.overflow = navContainer.classList.contains('active') ? 'hidden' : 'auto';
+  const icon = this.querySelector('i');
+  icon.classList.toggle('fa-bars');
+  icon.classList.toggle('fa-times');
+});
+
+overlay.addEventListener('click', function() {
+  navContainer.classList.remove('active');
+  this.classList.remove('active');
+  document.body.style.overflow = 'auto';
+  menuToggle.querySelector('i').classList.remove('fa-times');
+  menuToggle.querySelector('i').classList.add('fa-bars');
+});
+
+document.querySelectorAll('.nav-container a').forEach(link => {
+  link.addEventListener('click', function() {
+    if (window.innerWidth <= 1024) {
+      navContainer.classList.remove('active');
+      overlay.classList.remove('active');
+      document.body.style.overflow = 'auto';
+      menuToggle.querySelector('i').classList.remove('fa-times');
+      menuToggle.querySelector('i').classList.add('fa-bars');
+    }
+  });
+});
+
+document.querySelectorAll('.dropbtn').forEach(button => {
+  button.addEventListener('click', function(e) {
+    if (window.innerWidth <= 1024) {
+      e.preventDefault();
+      e.stopPropagation();
+      const dropdown = this.parentElement;
+      const isActive = dropdown.classList.contains('active');
+      document.querySelectorAll('.dropdown').forEach(item => item.classList.remove('active'));
+      if (!isActive) dropdown.classList.add('active');
+    }
+  });
+});
+
+document.addEventListener('click', function(e) {
+  if (window.innerWidth <= 1024) {
+    if (!e.target.matches('.dropbtn') && !e.target.closest('.dropdown')) {
+      document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('active'));
+    }
+  }
+});
+
+window.addEventListener('resize', function() {
+  if (window.innerWidth > 1024) {
+    navContainer.classList.remove('active');
+    overlay.classList.remove('active');
+    document.body.style.overflow = 'auto';
+    if (menuToggle.querySelector('i')) {
+      menuToggle.querySelector('i').classList.remove('fa-times');
+      menuToggle.querySelector('i').classList.add('fa-bars');
+    }
+    document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('active'));
+  }
+});
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && window.innerWidth <= 1024) {
+    navContainer.classList.remove('active');
+    overlay.classList.remove('active');
+    document.body.style.overflow = 'auto';
+    menuToggle.querySelector('i').classList.remove('fa-times');
+    menuToggle.querySelector('i').classList.add('fa-bars');
+  }
+});
+</script>
+
+</body>
+</html>

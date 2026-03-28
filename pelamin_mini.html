@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Set Pelamin Mini - Hanaya Empire</title>
+
+<!-- GOOGLE FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- FONT AWESOME FOR ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins', sans-serif;
+  background:#f7f2f8;
+  color:#3e2a3e;
+  line-height:1.6;
+  scroll-behavior: smooth;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+/* ================= NAV ================= */
+nav{
+  position:sticky;
+  top:0;
+  background:rgba(247,242,248,0.98);
+  backdrop-filter:blur(10px);
+  padding:15px 30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:100;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.brand{
+  font-family:'Playfair Display', serif;
+  font-weight:600;
+  letter-spacing:2px;
+  font-size: 1.5rem;
+  background: linear-gradient(45deg, #7a4f7a, #b084b7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Main Nav Container */
+.nav-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Default nav links styling */
+nav a{
+  text-decoration:none;
+  color:#5a3d5a;
+  margin-left:15px;
+  font-size:16px;
+  transition: color 0.3s;
+  white-space: nowrap;
+  padding: 8px 12px;
+  border-radius: 5px;
+}
+
+nav a:hover{
+  color:#b084b7;
+  background: rgba(176, 132, 183, 0.1);
+}
+
+/* Dropdown Styles */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropbtn {
+  background: none;
+  border: none;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  color: #5a3d5a;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 5px;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.dropbtn:hover {
+  color: #b084b7;
+  background: rgba(176, 132, 183, 0.1);
+}
+
+.dropbtn i {
+  margin-left: 8px;
+  font-size: 12px;
+  transition: transform 0.3s;
+}
+
+.dropdown:hover .dropbtn i {
+  transform: rotate(180deg);
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 220px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  border-radius: 10px;
+  z-index: 1;
+  top: 100%;
+  left: 0;
+  overflow: hidden;
+}
+
+.dropdown-content a {
+  color: #5a3d5a;
+  padding: 14px 20px;
+  text-decoration: none;
+  display: block;
+  border-bottom: 1px solid #f0f0f0;
+  transition: all 0.3s;
+  font-size: 15px;
+  margin: 0;
+}
+
+.dropdown-content a:last-child {
+  border-bottom: none;
+}
+
+.dropdown-content a:hover {
+  background-color: #f9f4fa;
+  color: #b084b7;
+  padding-left: 25px;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+  animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= HAMBURGER MENU ================= */
+/* Hamburger Menu Button */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: #5a3d5a;
+  font-size: 28px;
+  cursor: pointer;
+  padding: 8px;
+  z-index: 101;
+  width: 40px;
+  height: 40px;
+  border-radius: 5px;
+  transition: all 0.3s;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-toggle:hover {
+  background: rgba(176, 132, 183, 0.1);
+}
+
+/* Mobile Menu Overlay */
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 99;
+}
+
+.overlay.active {
+  display: block;
+}
+
+/* ================= PAGE HEADER ================= */
+.page-header {
+  background: linear-gradient(135deg, #e6c3eb, #d0a9d6);
+  padding: 80px 20px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path fill="%23ffffff" opacity="0.1" d="M20,0 L100,20 L80,100 L0,80 Z"/></svg>');
+  background-size: 200px;
+}
+
+.page-header-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.page-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  color: #5a3d5a;
+  margin-bottom: 15px;
+  text-shadow: 0 2px 10px rgba(90, 61, 90, 0.1);
+}
+
+.page-header p {
+  font-size: 20px;
+  color: #7a5a7a;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* ================= MAIN CONTENT ================= */
+.main-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+
+/* Section Header */
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  color: #5a3d5a;
+  margin-bottom: 15px;
+  position: relative;
+  display: inline-block;
+}
+
+.section-header h2::after {
+  content: '';
+  position: absolute;
+  width: 100px;
+  height: 4px;
+  background: #b084b7;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+/* Info Box Pakej Mini (senarai menegak dengan tick) */
+.info-box {
+  background: white;
+  border-radius: 20px;
+  padding: 40px 50px;
+  margin-bottom: 70px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+  border: 2px solid #f0e6f2;
+  text-align: left;
+}
+
+.info-box h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  color: #5a3d5a;
+  margin-bottom: 25px;
+  border-left: 6px solid #b084b7;
+  padding-left: 20px;
+}
+
+.info-list {
+  list-style: none;
+  margin-top: 20px;
+}
+
+.info-list li {
+  font-size: 18px;
+  font-weight: 500;
+  color: #4a334a;
+  position: relative;
+  padding-left: 35px;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+.info-list li:last-child {
+  margin-bottom: 0;
+}
+
+.info-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #b084b7;
+  font-weight: bold;
+  font-size: 24px;
+}
+
+/* Top Seller Label */
+.top-label {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #ff4757;
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 8px 20px;
+  border-radius: 30px;
+  letter-spacing: 1px;
+  box-shadow: 0 5px 15px rgba(255, 71, 87, 0.3);
+  z-index: 2;
+}
+
+/* Pelamin Grid */
+.pelamin-grid-clean {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 40px;
+  margin-bottom: 80px;
+}
+
+.pelamin-item-clean {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+  transition: transform 0.4s, box-shadow 0.4s;
+  position: relative;
+  border: 2px solid #f0e6f2;
+}
+
+.pelamin-item-clean:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+}
+
+.pelamin-image-clean {
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+
+.pelamin-image-clean img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s;
+}
+
+.pelamin-item-clean:hover .pelamin-image-clean img {
+  transform: scale(1.03);
+}
+
+.pelamin-details-clean {
+  padding: 25px;
+  text-align: center;
+}
+
+.pelamin-details-clean h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  color: #5a3d5a;
+  margin-bottom: 15px;
+}
+
+.pelamin-price-clean {
+  font-size: 28px;
+  font-weight: 700;
+  color: #b084b7;
+  margin: 15px 0 25px 0;
+}
+
+/* WhatsApp Button on each item */
+.whatsapp-btn-clean {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  background: #25D366;
+  color: white;
+  text-decoration: none;
+  padding: 18px 20px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  transition: all 0.3s;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(37, 211, 102, 0.3);
+  margin-top: 15px;
+}
+
+.whatsapp-btn-clean:hover {
+  background: #1da851;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+}
+
+.whatsapp-btn-clean i {
+  font-size: 24px;
+}
+
+/* WhatsApp CTA Section */
+.whatsapp-cta-clean {
+  text-align: center;
+  margin-top: 80px;
+  padding: 70px 40px;
+  background: linear-gradient(135deg, #25D366, #1ebe57);
+  border-radius: 20px;
+  color: white;
+  box-shadow: 0 15px 40px rgba(37, 211, 102, 0.3);
+}
+
+.whatsapp-cta-clean h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  margin-bottom: 25px;
+}
+
+.whatsapp-cta-clean p {
+  font-size: 22px;
+  margin-bottom: 40px;
+  opacity: 0.95;
+  line-height: 1.8;
+}
+
+.whatsapp-btn-large {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: white;
+  color: #25D366;
+  text-decoration: none;
+  padding: 22px 60px;
+  border-radius: 50px;
+  font-size: 24px;
+  font-weight: 700;
+  transition: all 0.3s;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  min-width: 350px;
+}
+
+.whatsapp-btn-large:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+.whatsapp-btn-large i {
+  font-size: 32px;
+}
+
+/* Image Modal */
+.image-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-content {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.close-modal {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: white;
+  font-size: 50px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.3s;
+  z-index: 1001;
+}
+
+.close-modal:hover {
+  color: #b084b7;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  text-align:center;
+  padding:40px 15px;
+  background:#ede3ef;
+  font-size:16px;
+  color:#6a4a6a;
+  margin-top: 60px;
+}
+
+footer .social-icons {
+  margin-bottom: 20px;
+}
+
+footer .social-icons a {
+  display: inline-block;
+  color: #6a4a6a;
+  margin: 0 15px;
+  font-size: 24px;
+  transition: color 0.3s;
+}
+
+footer .social-icons a:hover {
+  color: #b084b7;
+}
+
+/* ================= FIX AUTO ZOOM ON IMAGE CLICK ================= */
+.pelamin-image-clean,
+.pelamin-image-clean img {
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Tablet (768px - 1024px) */
+@media(max-width: 1024px){
+  nav {
+    padding: 15px 20px;
+  }
+  
+  .nav-container {
+    gap: 8px;
+  }
+  
+  nav a {
+    margin-left: 12px;
+    font-size: 15px;
+  }
+  
+  .dropbtn {
+    font-size: 15px;
+    padding: 7px 10px;
+  }
+  
+  .brand {
+    font-size: 1.4rem;
+  }
+  
+  .page-header h1 {
+    font-size: 40px;
+  }
+  
+  .pelamin-grid-clean {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+  }
+  
+  .pelamin-image-clean {
+    height: 350px;
+  }
+  
+  .whatsapp-btn-large {
+    min-width: 300px;
+    padding: 20px 50px;
+    font-size: 22px;
+  }
+  
+  /* Tampilkan hamburger untuk tablet */
+  .menu-toggle {
+    display: flex;
+  }
+  
+  .nav-container {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 85%;
+    max-width: 400px;
+    height: 100vh;
+    background: white;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 80px 25px 30px;
+    box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+    transition: right 0.4s ease;
+    overflow-y: auto;
+    gap: 0;
+    z-index: 100;
+  }
+  
+  .nav-container.active {
+    right: 0;
+  }
+  
+  /* Reset styles for mobile navigation */
+  nav a, .dropdown {
+    width: 100%;
+    margin: 0 0 10px 0;
+    padding: 0;
+  }
+  
+  nav a {
+    display: block;
+    padding: 16px 18px;
+    background: #f9f4fa;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-size: 17px;
+    text-align: left;
+    border-left: 4px solid #b084b7;
+  }
+  
+  .dropbtn {
+    width: 100%;
+    justify-content: space-between;
+    padding: 16px 18px;
+    background: #f9f4fa;
+    border-radius: 10px;
+    font-size: 17px;
+    text-align: left;
+    border-left: 4px solid #b084b7;
+  }
+  
+  .dropdown-content {
+    position: static;
+    width: 100%;
+    box-shadow: none;
+    border-radius: 8px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    border: 1px solid #f0f0f0;
+    display: none;
+    background: #fefcff;
+  }
+  
+  .dropdown-content a {
+    padding: 14px 18px;
+    font-size: 16px;
+    border-left: 4px solid #d0a9d6;
+  }
+  
+  .dropdown.active .dropdown-content {
+    display: block;
+  }
+  
+  /* Info box responsive */
+  .info-box {
+    padding: 30px 25px;
+  }
+  
+  .info-list li {
+    font-size: 16px;
+  }
+}
+
+/* Mobile Navigation (768px and below) */
+@media(max-width: 768px){
+  .menu-toggle {
+    display: flex;
+  }
+  
+  .page-header h1 {
+    font-size: 34px;
+  }
+  
+  .page-header p {
+    font-size: 18px;
+  }
+  
+  .pelamin-grid-clean {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .pelamin-image-clean {
+    height: 350px;
+  }
+  
+  .whatsapp-cta-clean {
+    padding: 50px 25px;
+  }
+  
+  .whatsapp-cta-clean h3 {
+    font-size: 32px;
+  }
+  
+  .whatsapp-btn-large {
+    padding: 20px 40px;
+    font-size: 20px;
+    min-width: 280px;
+  }
+  
+  /* Navigation adjustments for smaller screens */
+  .nav-container {
+    width: 85%;
+    max-width: 350px;
+  }
+  
+  nav a, .dropbtn {
+    padding: 14px 16px;
+    font-size: 16px;
+  }
+  
+  .info-box h3 {
+    font-size: 28px;
+  }
+  
+  .info-list li {
+    font-size: 16px;
+  }
+}
+
+/* Mobile (up to 640px) */
+@media(max-width: 640px){
+  .page-header {
+    padding: 60px 15px 40px;
+  }
+  
+  .page-header h1 {
+    font-size: 32px;
+  }
+  
+  .section-header h2 {
+    font-size: 32px;
+  }
+  
+  .pelamin-image-clean {
+    height: 300px;
+  }
+  
+  .pelamin-details-clean h3 {
+    font-size: 24px;
+  }
+  
+  .pelamin-price-clean {
+    font-size: 26px;
+  }
+  
+  .whatsapp-btn-clean {
+    padding: 16px 20px;
+    font-size: 16px;
+  }
+  
+  .whatsapp-cta-clean {
+    padding: 40px 20px;
+    margin-top: 60px;
+  }
+  
+  .whatsapp-cta-clean h3 {
+    font-size: 28px;
+  }
+  
+  .whatsapp-cta-clean p {
+    font-size: 18px;
+  }
+  
+  .whatsapp-btn-large {
+    padding: 18px 35px;
+    font-size: 18px;
+    min-width: 250px;
+  }
+  
+  .main-content {
+    padding: 40px 15px;
+  }
+  
+  /* Navigation adjustments for mobile */
+  .nav-container {
+    width: 100%;
+    max-width: 300px;
+    padding: 70px 20px 20px;
+  }
+  
+  nav a, .dropbtn {
+    padding: 12px 14px;
+    font-size: 15px;
+  }
+  
+  .dropdown-content a {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+  
+  .info-box {
+    padding: 25px 20px;
+  }
+  
+  .info-box h3 {
+    font-size: 24px;
+  }
+  
+  .info-list li {
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+}
+
+/* Small Mobile (up to 480px) */
+@media(max-width: 480px){
+  .page-header h1 {
+    font-size: 28px;
+  }
+  
+  .pelamin-image-clean {
+    height: 280px;
+  }
+  
+  .whatsapp-cta-clean h3 {
+    font-size: 24px;
+  }
+  
+  .whatsapp-btn-large {
+    padding: 16px 30px;
+    font-size: 16px;
+    min-width: 220px;
+  }
+  
+  .brand {
+    font-size: 1.3rem;
+  }
+  
+  nav {
+    padding: 15px;
+  }
+  
+  /* Navigation adjustments for small mobile */
+  .nav-container {
+    max-width: 280px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Image Modal for Details -->
+<div id="imageModal" class="image-modal">
+  <span class="close-modal">&times;</span>
+  <img class="modal-content" id="modalImage" alt="Pelamin Details">
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="brand">HANAYA EMPIRE</div>
+  
+  <!-- Hamburger Menu Button -->
+  <button class="menu-toggle" id="menuToggle">
+    <i class="fas fa-bars"></i>
+  </button>
+  
+  <!-- Overlay for mobile menu -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Main Navigation Container -->
+  <div class="nav-container" id="navContainer">
+    <a href="index.html">Home</a>
+    
+    <!-- Catalogue Set Pelamin Dropdown -->
+    <div class="dropdown" id="pelaminDropdown">
+      <button class="dropbtn">Catalogue Set Pelamin <i class="fas fa-chevron-down"></i></button>
+      <div class="dropdown-content">
+        <a href="pelamin_ekslusif.html">Pelamin Eksklusif</a>
+        <a href="pelamin_tunang.html">Pelamin Tunang</a>
+        <a href="pelamin_mini.html">Pelamin Mini</a>
+        <a href="pelamin_klasik.html">Pelamin Klasik</a>
+        <a href="pelamin_biasa.html">Pelamin Basic</a>
+         <a href="backdrop_akikah.html">Backdrop Akikah</a>
+      </div>
+    </div>
+    
+    <!-- Busana Pengantin Link -->
+    <a href="busana_pengantin.html">Busana Pengantin</a>
+
+    <!-- Desert Table Dropdown -->
+    <div class="dropdown" id="desertDropdown">
+      <button class="dropbtn">Desert Table & Makan Beradab <i class="fas fa-chevron-down"></i></button>
+      <div class="dropdown-content">
+        <a href="desert_table.html">Desert Table & Desert Choices</a>
+        <a href="makan_beradab.html">Makan Beradab</a>
+      </div>
+    </div>
+    
+    <!-- Hantaran Dropdown -->
+    <div class="dropdown" id="hantaranDropdown">
+      <button class="dropbtn">Hantaran & Bunga Telur<i class="fas fa-chevron-down"></i></button>
+      <div class="dropdown-content">
+        <a href="dulang_hantaran.html">Hantaran Lengkap</a>
+        <a href="bunga_telur.html">Bunga Telur</a>
+      </div>
+    </div>
+    
+    <!-- Khemah Link -->
+    <a href="khemah.html">Khemah</a>
+
+    <!-- Candy Wall Link -->
+    <a href="candywall.html">Candywall</a>
+    
+    <!-- Makeup Dropdown -->
+   <a href="makeup.html">Makeup</a>
+    
+    <!-- Contact Link -->
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<header class="page-header">
+  <div class="page-header-content">
+    <h1>Set Pelamin Mini</h1>
+    <p>Pilihan pelamin mini yang ringkas dan cantik untuk majlis anda dengan harga yang berpatutan</p>
+  </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+  <!-- Section Header -->
+  <div class="section-header">
+    <h2>Koleksi Pelamin Mini</h2>
+  </div>
+
+  <!-- INFO BOX PAKEJ MINI (senarai menegak dengan tick) -->
+  <div class="info-box">
+    <h3>Maklumat Pakej Mini</h3>
+    <ul class="info-list">
+      <li>Pelamin 10-12 kaki</li>
+      <li>Termasuk tirai belakang sahaja</li>
+      <li>Pelamin indoor sahaja</li>
+      <li>Tanpa Stage</li>
+      <li>Free sewaan Bunga tangan</li>
+      <li>Free penghantaran , pemasangan & cabut</li>
+      <li>Boleh Add-ons : </li>
+      <li>Stage - RM 100</li>
+      <li>Sticker - RM50 </li>
+      <li>Lampu hiasan butterfly - RM50 (seekor)</li>
+      <li>Tirai kiri dan kanan - RM50</li>
+      <li>Permintaan warna bunga boleh dibuat selewat-lewatnya dua (2) minggu sebelum tarikh majlis. </li>
+    </ul>
+  </div>
+  
+  
+  <!-- Pelamin Grid - dengan label TOP SELLER pada 3 item pertama -->
+  <div class="pelamin-grid-clean">
+    
+    <!-- Item 1 - Top Seller -->
+    <div class="pelamin-item-clean">
+      <div class="pelamin-image-clean" onclick="openModal('PELAMIN/Mini_1.jpeg')">
+        <img src="PELAMIN/Mini_1.jpeg" alt="Pelamin Mini Simple">
+        <span class="top-label">Top Seller</span>
+      </div>
+      <div class="pelamin-details-clean">
+        <h3>Pelamin Mini Basic</h3>
+        <div class="pelamin-price-clean">RM 400</div>
+        <a href="https://wa.me/60132169055?text=Saya%20berminat%20untuk%20tempah%20Pelamin%20Mini%20Basic%20RM%20400%20daripada%20Hanaya%20Empire" target="_blank" class="whatsapp-btn-clean">
+          <i class="fab fa-whatsapp"></i> Tempah Sekarang
+        </a>
+      </div>
+    </div>
+    
+    <!-- Item 2 - Top Seller -->
+    <div class="pelamin-item-clean">
+      <div class="pelamin-image-clean" onclick="openModal('PELAMIN/Mini_2.jpeg')">
+        <img src="PELAMIN/Mini_2.jpeg" alt="Pelamin Mini Standard">
+        <span class="top-label">Top Seller</span>
+      </div>
+      <div class="pelamin-details-clean">
+        <h3>Pelamin Mini Standard</h3>
+        <div class="pelamin-price-clean">RM 400</div>
+        <a href="https://wa.me/60132169055?text=Saya%20berminat%20untuk%20tempah%20Pelamin%20Mini%20Standard%20RM%20400%20daripada%20Hanaya%20Empire" target="_blank" class="whatsapp-btn-clean">
+          <i class="fab fa-whatsapp"></i> Tempah Sekarang
+        </a>
+      </div>
+    </div>
+    
+    <!-- Item 3 - Top Seller -->
+    <div class="pelamin-item-clean">
+      <div class="pelamin-image-clean" onclick="openModal('PELAMIN/mini_3.jpeg')">
+        <img src="PELAMIN/mini_3.jpeg" alt="Pelamin Mini Premium">
+        <span class="top-label">Top Seller</span>
+      </div>
+      <div class="pelamin-details-clean">
+        <h3>Pelamin Mini Rattan White</h3>
+        <div class="pelamin-price-clean">RM 380</div>
+        <a href="https://wa.me/60132169055?text=Saya%20berminat%20untuk%20tempah%20Pelamin%20Mini%20Rattan%20White%20RM%20380%20daripada%20Hanaya%20Empire" target="_blank" class="whatsapp-btn-clean">
+          <i class="fab fa-whatsapp"></i> Tempah Sekarang
+        </a>
+      </div>
+    </div>
+    
+    <!-- Item 4 (tanpa label) -->
+    <div class="pelamin-item-clean">
+      <div class="pelamin-image-clean" onclick="openModal('PELAMIN/mini_330.jpeg')">
+        <img src="PELAMIN/mini_330.jpeg" alt="Pelamin Mini Deluxe">
+      </div>
+      <div class="pelamin-details-clean">
+        <h3>Pelamin Mini Deluxe Classic</h3>
+        <div class="pelamin-price-clean">RM 400</div>
+        <a href="https://wa.me/60132169055?text=Saya%20berminat%20untuk%20tempah%20Pelamin%20Mini%20Deluxe%20Classic%20RM%20400%20daripada%20Hanaya%20Empire" target="_blank" class="whatsapp-btn-clean">
+          <i class="fab fa-whatsapp"></i> Tempah Sekarang
+        </a>
+      </div>
+    </div>
+
+    <!-- Item 5 (tanpa label) -->
+    <div class="pelamin-item-clean">
+      <div class="pelamin-image-clean" onclick="openModal('PELAMIN/Mini_4.jpeg')">
+        <img src="PELAMIN/Mini_4.jpeg" alt="Pelamin Mini Deluxe">
+      </div>
+      <div class="pelamin-details-clean">
+        <h3>Pelamin Mini Rattan Pink</h3>
+        <div class="pelamin-price-clean">RM 380</div>
+        <a href="https://wa.me/60132169055?text=Saya%20berminat%20untuk%20tempah%20Pelamin%20Mini%20Rattan%20Pink%20RM%20380%20daripada%20Hanaya%20Empire" target="_blank" class="whatsapp-btn-clean">
+          <i class="fab fa-whatsapp"></i> Tempah Sekarang
+        </a>
+      </div>
+    </div>
+
+    <!-- Item 6 (tanpa label) -->
+    <div class="pelamin-item-clean">
+      <div class="pelamin-image-clean" onclick="openModal('PELAMIN/mini_500.jpg')">
+        <img src="PELAMIN/mini_500.jpg" alt="Pelamin Mini Deluxe">
+      </div>
+      <div class="pelamin-details-clean">
+        <h3>Pelamin Mini Deluxe</h3>
+        <div class="pelamin-price-clean">RM 550</div>
+        <a href="https://wa.me/60132169055?text=Saya%20berminat%20untuk%20tempah%20Pelamin%20Mini%20Deluxe%20RM%20550%20daripada%20Hanaya%20Empire" target="_blank" class="whatsapp-btn-clean">
+          <i class="fab fa-whatsapp"></i> Tempah Sekarang
+        </a>
+      </div>
+    </div>
+
+    <!-- Item 7 (tanpa label) -->
+    <div class="pelamin-item-clean">
+      <div class="pelamin-image-clean" onclick="openModal('PELAMIN/miniwhitegarden_500.jpg')">
+        <img src="PELAMIN/miniwhitegarden_500.jpg" alt="Pelamin Mini White Garden">
+      </div>
+      <div class="pelamin-details-clean">
+        <h3>Pelamin Mini White Garden</h3>
+        <div class="pelamin-price-clean">RM 550</div>
+        <a href="https://wa.me/60132169055?text=Saya%20berminat%20untuk%20tempah%20Pelamin%20Mini%20White%20Garden%20RM%20550%20daripada%20Hanaya%20Empire" target="_blank" class="whatsapp-btn-clean">
+          <i class="fab fa-whatsapp"></i> Tempah Sekarang
+        </a>
+      </div>
+    </div>
+
+    <!-- Item 8 (tanpa label) -->
+    <div class="pelamin-item-clean">
+      <div class="pelamin-image-clean" onclick="openModal('PELAMIN/miniwhite_400.jpg')">
+        <img src="PELAMIN/miniwhite_400.jpg" alt="Pelamin Mini White">
+      </div>
+      <div class="pelamin-details-clean">
+        <h3>Pelamin Mini White</h3>
+        <div class="pelamin-price-clean">RM 450</div>
+        <a href="https://wa.me/60132169055?text=Saya%20berminat%20untuk%20tempah%20Pelamin%20Mini%20White%20RM%20450%20daripada%20Hanaya%20Empire" target="_blank" class="whatsapp-btn-clean">
+          <i class="fab fa-whatsapp"></i> Tempah Sekarang
+        </a>
+      </div>
+    </div>
+
+    <!-- Item 9 (tanpa label) -->
+    <div class="pelamin-item-clean">
+      <div class="pelamin-image-clean" onclick="openModal('PELAMIN/mini_370.jpg')">
+        <img src="PELAMIN/mini_370.jpg" alt="Pelamin Mini Minimalist">
+      </div>
+      <div class="pelamin-details-clean">
+        <h3>Pelamin Mini Minimalist</h3>
+        <div class="pelamin-price-clean">RM 450</div>
+        <a href="https://wa.me/60132169055?text=Saya%20berminat%20untuk%20tempah%20Pelamin%20Mini%20Minimalist%20RM%20450%20daripada%20Hanaya%20Empire" target="_blank" class="whatsapp-btn-clean">
+          <i class="fab fa-whatsapp"></i> Tempah Sekarang
+        </a>
+      </div>
+    </div>
+
+    <!-- Item 10 (tanpa label) -->
+    <div class="pelamin-item-clean">
+      <div class="pelamin-image-clean" onclick="openModal('PELAMIN/minibluegarden_700.jpg')">
+        <img src="PELAMIN/minibluegarden_700.jpg" alt="Pelamin Mini Blue Garden">
+      </div>
+      <div class="pelamin-details-clean">
+        <h3>Pelamin Mini Blue Garden</h3>
+        <div class="pelamin-price-clean">RM 750</div>
+        <a href="https://wa.me/60132169055?text=Saya%20berminat%20untuk%20tempah%20Pelamin%20Mini%20blue%20Garden%20RM%20750%20daripada%20Hanaya%20Empire" target="_blank" class="whatsapp-btn-clean">
+          <i class="fab fa-whatsapp"></i> Tempah Sekarang
+        </a>
+      </div>
+    </div>
+
+
+    <!-- Item 11 (tanpa label) -->
+    <div class="pelamin-item-clean">
+      <div class="pelamin-image-clean" onclick="openModal('PELAMIN/mini_330.jpg')">
+        <img src="PELAMIN/mini_330.jpg" alt="Pelamin Mini Blue Garden">
+      </div>
+      <div class="pelamin-details-clean">
+        <h3>Pelamin Mini Lilac</h3>
+        <div class="pelamin-price-clean">RM 380</div>
+        <a href="https://wa.me/60132169055?text=Saya%20berminat%20untuk%20tempah%20Pelamin%20Mini%20Lilac%20RM%20380%20daripada%20Hanaya%20Empire" target="_blank" class="whatsapp-btn-clean">
+          <i class="fab fa-whatsapp"></i> Tempah Sekarang
+        </a>
+      </div>
+    </div>
+
+    <!-- Item 12 (tanpa label) -->
+    <div class="pelamin-item-clean">
+      <div class="pelamin-image-clean" onclick="openModal('PELAMIN/mini_380.jpg')">
+        <img src="PELAMIN/mini_380.jpg" alt="Pelamin Mini Blue Garden">
+      </div>
+      <div class="pelamin-details-clean">
+        <h3>Pelamin Mini Rattan Red</h3>
+        <div class="pelamin-price-clean">RM 430</div>
+        <a href="https://wa.me/60132169055?text=Saya%20berminat%20untuk%20tempah%20Pelamin%20Mini%20Rattan%20Red%20RM%20430%20daripada%20Hanaya%20Empire" target="_blank" class="whatsapp-btn-clean">
+          <i class="fab fa-whatsapp"></i> Tempah Sekarang
+        </a>
+      </div>
+    </div>
+
+
+    
+  </div> <!-- tutup pelamin-grid-clean -->
+
+  <!-- WhatsApp CTA Section -->
+  <section class="whatsapp-cta-clean">
+    <h3>Hubungi Kami untuk Tempahan</h3>
+    <p>Kami sedia membantu anda memilih pelamin mini yang sesuai untuk majlis anda</p>
+    <a href="https://wa.me/60132169055?text=Saya%20berminat%20untuk%20tempah%20Set%20Pelamin%20Mini%20daripada%20Hanaya%20Empire.%20Boleh%20saya%20dapatkan%20maklumat%20lanjut?" target="_blank" class="whatsapp-btn-large">
+      <i class="fab fa-whatsapp"></i> WhatsApp untuk Tempahan
+    </a>
+  </section>
+  
+</main>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 Hanaya Empire. All Rights Reserved.
+  <p style="margin-top: 15px; font-size: 16px;">Crafting memorable moments since September 2022</p>
+</footer>
+
+<script>
+// Open Modal Function - Simple Version
+function openModal(imageSrc) {
+  const modal = document.getElementById('imageModal');
+  const modalImg = document.getElementById('modalImage');
+  
+  // Set modal image
+  modalImg.src = imageSrc;
+  
+  // Show modal
+  modal.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+// Close Modal Function
+function closeModal() {
+  const modal = document.getElementById('imageModal');
+  modal.style.display = 'none';
+  document.body.style.overflow = 'auto';
+}
+
+// Close modal when clicking the X
+document.querySelector('.close-modal').addEventListener('click', closeModal);
+
+// Close modal when clicking outside the image
+document.getElementById('imageModal').addEventListener('click', function(e) {
+  if (e.target === this) {
+    closeModal();
+  }
+});
+
+// Close modal with Escape key
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeModal();
+  }
+});
+
+// Mobile Navigation Toggle
+const menuToggle = document.getElementById('menuToggle');
+const navContainer = document.getElementById('navContainer');
+const overlay = document.getElementById('overlay');
+
+menuToggle.addEventListener('click', function(e) {
+  e.stopPropagation();
+  navContainer.classList.toggle('active');
+  overlay.classList.toggle('active');
+  document.body.style.overflow = navContainer.classList.contains('active') ? 'hidden' : 'auto';
+  
+  // Change icon
+  const icon = this.querySelector('i');
+  if (navContainer.classList.contains('active')) {
+    icon.classList.remove('fa-bars');
+    icon.classList.add('fa-times');
+  } else {
+    icon.classList.remove('fa-times');
+    icon.classList.add('fa-bars');
+  }
+});
+
+// Close mobile menu when clicking overlay
+overlay.addEventListener('click', function() {
+  navContainer.classList.remove('active');
+  this.classList.remove('active');
+  document.body.style.overflow = 'auto';
+  menuToggle.querySelector('i').classList.remove('fa-times');
+  menuToggle.querySelector('i').classList.add('fa-bars');
+});
+
+// Close mobile menu when clicking a link
+document.querySelectorAll('.nav-container a').forEach(link => {
+  link.addEventListener('click', function() {
+    if (window.innerWidth <= 1024) {
+      navContainer.classList.remove('active');
+      overlay.classList.remove('active');
+      document.body.style.overflow = 'auto';
+      menuToggle.querySelector('i').classList.remove('fa-times');
+      menuToggle.querySelector('i').classList.add('fa-bars');
+    }
+  });
+});
+
+// Mobile dropdown toggle - Only for mobile and tablet
+document.querySelectorAll('.dropbtn').forEach(button => {
+  button.addEventListener('click', function(e) {
+    if (window.innerWidth <= 1024) {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      const dropdown = this.parentElement;
+      const isActive = dropdown.classList.contains('active');
+      
+      // Close all other dropdowns
+      document.querySelectorAll('.dropdown').forEach(item => {
+        if (item !== dropdown) {
+          item.classList.remove('active');
+        }
+      });
+      
+      // Toggle current dropdown
+      dropdown.classList.toggle('active');
+    }
+  });
+});
+
+// Close dropdowns when clicking outside (mobile and tablet)
+document.addEventListener('click', function(e) {
+  if (window.innerWidth <= 1024) {
+    if (!e.target.matches('.dropbtn') && !e.target.closest('.dropdown')) {
+      document.querySelectorAll('.dropdown').forEach(dropdown => {
+        dropdown.classList.remove('active');
+      });
+    }
+  }
+});
+
+// Handle window resize
+window.addEventListener('resize', function() {
+  if (window.innerWidth > 1024) {
+    // Reset mobile menu if resized to desktop
+    navContainer.classList.remove('active');
+    overlay.classList.remove('active');
+    document.body.style.overflow = 'auto';
+    if (menuToggle.querySelector('i')) {
+      menuToggle.querySelector('i').classList.remove('fa-times');
+      menuToggle.querySelector('i').classList.add('fa-bars');
+    }
+    
+    // Reset dropdowns
+    document.querySelectorAll('.dropdown').forEach(dropdown => {
+      dropdown.classList.remove('active');
+    });
+  }
+});
+
+// Close menu when pressing escape key
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && window.innerWidth <= 1024) {
+    navContainer.classList.remove('active');
+    overlay.classList.remove('active');
+    document.body.style.overflow = 'auto';
+    if (menuToggle.querySelector('i')) {
+      menuToggle.querySelector('i').classList.remove('fa-times');
+      menuToggle.querySelector('i').classList.add('fa-bars');
+    }
+  }
+});
+
+// Close menu when clicking outside on desktop
+document.addEventListener('click', function(e) {
+  if (window.innerWidth <= 1024 && 
+      !navContainer.contains(e.target) && 
+      !menuToggle.contains(e.target) && 
+      navContainer.classList.contains('active')) {
+    navContainer.classList.remove('active');
+    overlay.classList.remove('active');
+    document.body.style.overflow = 'auto';
+    if (menuToggle.querySelector('i')) {
+      menuToggle.querySelector('i').classList.remove('fa-times');
+      menuToggle.querySelector('i').classList.add('fa-bars');
+    }
+  }
+});
+</script>
+
+</body>
+</html>
