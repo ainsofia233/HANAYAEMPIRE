@@ -561,6 +561,158 @@ section{
   background: rgba(0,0,0,0.7);
 }
 
+/* PELAMIN MODAL (ALL PACKAGES) - NEW STYLES */
+.pelamin-modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.85);
+  z-index: 1100;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(8px);
+  padding: 20px;
+}
+
+.pelamin-modal-container {
+  background: white;
+  max-width: 1100px;
+  width: 90%;
+  max-height: 90vh;
+  border-radius: 40px;
+  overflow-y: auto;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+  animation: fadeInUp 0.3s ease;
+  position: relative;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pelamin-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 35px;
+  border-bottom: 2px solid #f0e6f2;
+  background: #fefbff;
+  border-radius: 40px 40px 0 0;
+}
+
+.pelamin-modal-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  color: #5a3d5a;
+  font-weight: 700;
+  margin: 0;
+}
+
+.pelamin-modal-header .close-pelamin-modal {
+  background: #f0e6f2;
+  border: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 26px;
+  cursor: pointer;
+  color: #b084b7;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pelamin-modal-header .close-pelamin-modal:hover {
+  background: #b084b7;
+  color: white;
+  transform: rotate(90deg);
+}
+
+.pelamin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+  padding: 40px 35px;
+}
+
+.pelamin-item {
+  background: #fefafc;
+  border-radius: 28px;
+  transition: all 0.3s;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  border: 1px solid #f1e4f5;
+  overflow: hidden;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.05);
+}
+
+.pelamin-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 35px rgba(176,132,183,0.2);
+  border-color: #e6c3eb;
+}
+
+.pelamin-icon {
+  background: linear-gradient(135deg, #f5eef7, #f9f2fb);
+  text-align: center;
+  padding: 30px 0;
+  font-size: 58px;
+  color: #b084b7;
+  border-bottom: 2px solid #eedef2;
+}
+
+.pelamin-info {
+  padding: 25px 20px 30px;
+  text-align: center;
+}
+
+.pelamin-info h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #5a3d5a;
+  margin-bottom: 12px;
+}
+
+.pelamin-info p {
+  font-size: 14px;
+  color: #7a5a7a;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.pelamin-link-btn {
+  background: #b084b7;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.pelamin-link-btn:hover {
+  background: #9a6fa1;
+  transform: scale(1.02);
+}
+
+@media (max-width: 768px) {
+  .pelamin-modal-header h3 { font-size: 24px; }
+  .pelamin-grid { padding: 30px 20px; gap: 20px; }
+  .pelamin-icon { font-size: 48px; padding: 25px 0; }
+}
+
 /* FOOTER */
 footer{
   text-align:center;
@@ -635,11 +787,10 @@ footer{
 }
 
 /* ========== FIX AUTO ZOOM ON MOBILE (CRITICAL FIX) ========== */
-/* Prevent any auto-zoom or viewport shift caused by small font sizes on interactive elements */
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  touch-action: pan-x pan-y; /* prevents double-tap zoom on container but allows scroll */
+  touch-action: pan-x pan-y;
 }
 
 body {
@@ -647,49 +798,40 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Ensure all interactive elements have minimum 16px font-size on mobile devices */
 @media (max-width: 768px) {
   button, .dropbtn, nav a, .package-btn, .view-details, .hero a, 
   .menu-toggle, .dropdown-content a, [onclick], .package-img, .catalogue-image, .card img {
     font-size: 16px !important;
-    touch-action: manipulation;  /* eliminates double-tap zoom on these elements */
+    touch-action: manipulation;
   }
-  /* Specifically for dropdown buttons and nav links to prevent zoom on tap */
   .dropbtn, nav a, .package-btn, .view-details {
     font-size: 16px !important;
   }
-  /* fix for any potential small text in modals/buttons */
   .close-modal {
     font-size: 40px;
   }
-  /* ensure hero paragraph text does not cause zoom (already 16px) */
   .hero p {
     font-size: 16px;
   }
 }
 
-/* For any hidden inputs or potential form elements (none exist but safe) */
 input, select, textarea, button {
   font-size: 16px;
 }
 
-/* additional touch-action for all clickable items to disable zoom on double-tap */
 a, button, .dropbtn, .package-btn, .view-details, .menu-toggle, .card img, .package-img {
   touch-action: manipulation;
 }
 
-/* ensures that images and interactive elements don't trigger viewport rescale */
 img, .package-img, .catalogue-image {
   max-width: 100%;
   height: auto;
 }
 
-/* Prevent zoom when focusing on any element (especially for accessibility) */
 :focus {
   outline: none;
 }
 
-/* stabilize viewport for all devices */
 * {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -761,14 +903,15 @@ img, .package-img, .catalogue-image {
   </div>
 </div>
 
-<!-- CATALOGUE SECTION (existing) -->
+<!-- CATALOGUE SECTION -->
 <section id="catalogue">
   <div class="section-title">
     <h2>Wedding Catalogue</h2>
     <p>وليمة العروس - Your dream wedding, beautifully realized</p>
   </div>
   <div class="catalogue">
-    <div class="card"><img src="PELAMIN/exclusive_1500.jpg" alt="Set Pelamin" class="catalogue-image"><div class="card-content"><h3>Set Pelamin</h3><button class="view-details" onclick="openModal('PELAMIN/exclusive_1500.jpg', 'Set Pelamin Eksklusif')"><i class="fas fa-search"></i> View Details</button></div></div>
+    <!-- MODIFIED: Set Pelamin card - button now opens all pelamin packages modal -->
+    <div class="card"><img src="PELAMIN/exclusive_1500.jpg" alt="Set Pelamin" class="catalogue-image"><div class="card-content"><h3>Set Pelamin</h3><button class="view-details" onclick="showAllPelaminPackages()"><i class="fas fa-th-large"></i> View Details</button></div></div>
     <div class="card"><img src="IMAGES/display1.jpg" alt="Busana Pengantin" class="catalogue-image"><div class="card-content"><h3>Busana Pengantin</h3><button class="view-details" onclick="openModal('IMAGES/display1.jpg', 'Busana Pengantin Eksklusif')"><i class="fas fa-search"></i> View Details</button></div></div>
     <div class="card"><img src="IMAGES/cndy.jpg" alt="Candy Wall" class="catalogue-image"><div class="card-content"><h3>Candy Wall</h3><button class="view-details" onclick="openModal('IMAGES/cndy.jpg', 'Candy Wall Dekorasi')"><i class="fas fa-search"></i> View Details</button></div></div>
     <div class="card"><img src="DESERT_TABLE/makan_350.jpg" alt="Desert Table" class="catalogue-image"><div class="card-content"><h3>Desert Table & Set Makan Beradab</h3><button class="view-details" onclick="openModal('DESERT_TABLE/makan_350.jpg', 'Desert Table & Set Makan Beradab')"><i class="fas fa-search"></i> View Details</button></div></div>
@@ -780,14 +923,13 @@ img, .package-img, .catalogue-image {
   </div>
 </section>
 
-<!-- ========== PAKEJ MENARIK DI HANAYA EMPIRE (KEMAS, GAMBAR BESAR & BOLEH DIKLIK) ========== -->
+<!-- PAKEJ MENARIK DI HANAYA EMPIRE (KEMAS) -->
 <section class="packages-section">
   <div class="section-title">
     <h2>Pakej Menarik di Hanaya Empire</h2>
     <p>Pakej pilihan dengan harga mampu milik, direka khas untuk memenuhi keperluan anda</p>
   </div>
   <div class="packages-grid">
-    <!-- Package 1: Pelamin + Makan Beradab -->
     <div class="package-card">
       <img class="package-img" src="IMAGES/pakej.png" alt="Pakej Pelamin & Makan Beradab" onclick="openModal(this.src, this.alt)">
       <div class="package-info">
@@ -797,8 +939,6 @@ img, .package-img, .catalogue-image {
         <button class="package-btn" onclick="window.open('https://wa.me/60132169055?text=Assalamualaikum%2C%20saya%20berminat%20dengan%20Pakej%20Pelamin%20%2B%20Makan%20Beradab%20RM1299', '_blank')"><i class="fab fa-whatsapp"></i> Tanya Sekarang</button>
       </div>
     </div>
-
-     <!-- Package 2: Pelamin + Makan Beradab (duplicate as per original) -->
     <div class="package-card">
       <img class="package-img" src="IMAGES/pakej2.png" alt="Pakej Pelamin & Makan Beradab Premium" onclick="openModal(this.src, this.alt)">
       <div class="package-info">
@@ -811,14 +951,13 @@ img, .package-img, .catalogue-image {
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
   © 2026 Hanaya Empire. All Rights Reserved.
   <p style="margin-top: 12px; font-size: 15px;">Menginspirasi hari bahagia anda sejak 2022</p>
 </footer>
 
 <script>
-// Image Modal Functionality (digunakan untuk semua gambar yang boleh diklik)
+// Image Modal Functionality (existing)
 function openModal(imageSrc, title) {
   const modal = document.getElementById('imageModal');
   const modalImg = document.getElementById('modalImage');
@@ -827,8 +966,6 @@ function openModal(imageSrc, title) {
   modalImg.alt = title;
   document.body.style.overflow = 'hidden';
 }
-
-// Tutup modal
 document.querySelector('.close-modal').addEventListener('click', function() {
   document.getElementById('imageModal').style.display = 'none';
   document.body.style.overflow = 'auto';
@@ -843,17 +980,80 @@ document.addEventListener('keydown', function(e) {
   }
 });
 
-// Untuk gambar katalog sedia ada
 document.querySelectorAll('.catalogue-image').forEach(img => {
   img.addEventListener('click', function() { openModal(this.src, this.alt); });
 });
-
-// Untuk gambar dalam pakej (sudah ada onclick di HTML, tapi pastikan juga jika ada tambahan)
 document.querySelectorAll('.package-img').forEach(img => {
   if (!img.hasAttribute('onclick')) {
     img.addEventListener('click', function() { openModal(this.src, this.alt); });
   }
 });
+
+// ========== NEW: SHOW ALL PELAMIN PACKAGES (EKSKLUSIF hingga BACKDROP AKIKAH) ==========
+function showAllPelaminPackages() {
+  let overlay = document.getElementById('pelaminModalOverlay');
+  if (!overlay) {
+    const modalHTML = `
+      <div id="pelaminModalOverlay" class="pelamin-modal-overlay">
+        <div class="pelamin-modal-container">
+          <div class="pelamin-modal-header">
+            <h3><i class="fas fa-ring" style="margin-right: 12px;"></i> Semua Pakej Pelamin Hanaya Empire</h3>
+            <button class="close-pelamin-modal" id="closePelaminModalBtn">&times;</button>
+          </div>
+          <div class="pelamin-grid" id="pelaminGrid">
+            <!-- Eksklusif -->
+            <a href="pelamin_ekslusif.html" class="pelamin-item">
+              <div class="pelamin-icon"><i class="fas fa-crown"></i></div>
+              <div class="pelamin-info"><h4>Pelamin Eksklusif</h4><p>Rekaan mewah & elegan, hiasan premium untuk majlis grand.</p><span class="pelamin-link-btn">Lihat Pakej <i class="fas fa-arrow-right"></i></span></div>
+            </a>
+            <a href="pelamin_tunang.html" class="pelamin-item">
+              <div class="pelamin-icon"><i class="fas fa-heart"></i></div>
+              <div class="pelamin-info"><h4>Pelamin Tunang</h4><p>Spesifikasi romantis & intimate, sesuai majlis pertunangan.</p><span class="pelamin-link-btn">Lihat Pakej <i class="fas fa-arrow-right"></i></span></div>
+            </a>
+            <a href="pelamin_mini.html" class="pelamin-item">
+              <div class="pelamin-icon"><i class="fas fa-compact-disc"></i></div>
+              <div class="pelamin-info"><h4>Pelamin Mini</h4><p>Kompak, stylish & mesra bajet untuk dekorasi kecil.</p><span class="pelamin-link-btn">Lihat Pakej <i class="fas fa-arrow-right"></i></span></div>
+            </a>
+            <a href="pelamin_klasik.html" class="pelamin-item">
+              <div class="pelamin-icon"><i class="fas fa-landmark"></i></div>
+              <div class="pelamin-info"><h4>Pelamin Klasik</h4><p>Sentuhan tradisional & timeless, penuh nostalgia.</p><span class="pelamin-link-btn">Lihat Pakej <i class="fas fa-arrow-right"></i></span></div>
+            </a>
+            <a href="pelamin_biasa.html" class="pelamin-item">
+              <div class="pelamin-icon"><i class="fas fa-leaf"></i></div>
+              <div class="pelamin-info"><h4>Pelamin Basic</h4><p>Pakej asas minimalis, kemas & praktikal.</p><span class="pelamin-link-btn">Lihat Pakej <i class="fas fa-arrow-right"></i></span></div>
+            </a>
+            <a href="backdrop_akikah.html" class="pelamin-item">
+              <div class="pelamin-icon"><i class="fas fa-hands-helping"></i></div>
+              <div class="pelamin-info"><h4>Backdrop Akikah</h4><p>Hiasan istimewa untuk majlis akikah dan kesyukuran.</p><span class="pelamin-link-btn">Lihat Pakej <i class="fas fa-arrow-right"></i></span></div>
+            </a>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.insertAdjacentHTML('beforeend', modalHTML);
+    overlay = document.getElementById('pelaminModalOverlay');
+    const closeBtn = document.getElementById('closePelaminModalBtn');
+    closeBtn.addEventListener('click', () => {
+      overlay.style.display = 'none';
+      document.body.style.overflow = 'auto';
+    });
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) {
+        overlay.style.display = 'none';
+        document.body.style.overflow = 'auto';
+      }
+    });
+    document.addEventListener('keydown', function escHandler(e) {
+      if (e.key === 'Escape' && overlay && overlay.style.display === 'flex') {
+        overlay.style.display = 'none';
+        document.body.style.overflow = 'auto';
+        document.removeEventListener('keydown', escHandler);
+      }
+    });
+  }
+  overlay.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
 
 // Smooth scroll
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -871,10 +1071,10 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 // Mobile navigation
 const menuToggle = document.getElementById('menuToggle');
 const navContainer = document.getElementById('navContainer');
-const overlay = document.getElementById('overlay');
+const overlayNav = document.getElementById('overlay');
 menuToggle.addEventListener('click', function() {
   navContainer.classList.toggle('active');
-  overlay.classList.toggle('active');
+  if(overlayNav) overlayNav.classList.toggle('active');
   document.body.style.overflow = navContainer.classList.contains('active') ? 'hidden' : 'auto';
   const icon = this.querySelector('i');
   if (navContainer.classList.contains('active')) {
@@ -885,13 +1085,17 @@ menuToggle.addEventListener('click', function() {
     icon.classList.add('fa-bars');
   }
 });
-overlay.addEventListener('click', function() {
-  navContainer.classList.remove('active');
-  this.classList.remove('active');
-  document.body.style.overflow = 'auto';
-  menuToggle.querySelector('i').classList.remove('fa-times');
-  menuToggle.querySelector('i').classList.add('fa-bars');
-});
+if(overlayNav) {
+  overlayNav.addEventListener('click', function() {
+    navContainer.classList.remove('active');
+    this.classList.remove('active');
+    document.body.style.overflow = 'auto';
+    if(menuToggle.querySelector('i')) {
+      menuToggle.querySelector('i').classList.remove('fa-times');
+      menuToggle.querySelector('i').classList.add('fa-bars');
+    }
+  });
+}
 document.querySelectorAll('.dropbtn').forEach(button => {
   button.addEventListener('click', function(e) {
     if (window.innerWidth <= 768) {
@@ -910,7 +1114,7 @@ document.addEventListener('click', function(e) {
 window.addEventListener('resize', function() {
   if (window.innerWidth > 768) {
     navContainer.classList.remove('active');
-    overlay.classList.remove('active');
+    if(overlayNav) overlayNav.classList.remove('active');
     document.body.style.overflow = 'auto';
     if(menuToggle.querySelector('i')) {
       menuToggle.querySelector('i').classList.remove('fa-times');
