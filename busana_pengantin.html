@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- FIXED VIEWPORT: prevents auto-zoom and scaling on mobile devices -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Busana Pengantin - Hanaya Empire</title>
 
 <!-- GOOGLE FONTS -->
@@ -26,6 +27,34 @@ body{
   scroll-behavior: smooth;
   font-size: 16px;
   overflow-x: hidden;
+}
+
+/* ================= FIX AUTO ZOOM ON MOBILE ================= */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  touch-action: pan-x pan-y;
+}
+
+/* Ensure all interactive elements have minimum 16px font size to avoid zoom on focus */
+@media (max-width: 768px) {
+  button, .dropbtn, nav a, .telegram-cat-btn, .ref-btn, .menu-toggle,
+  .gallery-item, .close-modal, a {
+    font-size: 16px !important;
+    touch-action: manipulation;
+  }
+}
+
+/* Disable zoom on all interactive elements */
+a, button, .dropbtn, .telegram-cat-btn, .ref-btn, .menu-toggle,
+.gallery-item, .gallery-item img, .close-modal {
+  touch-action: manipulation;
+}
+
+/* Ensure images and containers don't trigger viewport rescale */
+img, .gallery-item {
+  max-width: 100%;
+  height: auto;
 }
 
 /* ================= NAV ================= */
@@ -1251,6 +1280,7 @@ footer .social-icons a:hover {
       <a href="https://wa.me/60132169055?text=Saya%20ingin%20menempah%20koleksi%20Busana%20Pengantin%20Hanaya%20Empire" target="_blank" class="ref-btn whatsapp-ref">
         <i class="fab fa-whatsapp"></i> WhatsApp
       </a>
+  </div>
   </section>
 
 </main>
