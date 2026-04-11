@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- FIXED VIEWPORT: prevents auto-zoom and scaling on mobile devices -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Set Pelamin Eksklusif - Hanaya Empire</title>
 
 <!-- GOOGLE FONTS -->
@@ -685,13 +686,42 @@ footer .social-icons a:hover {
   color: #b084b7;
 }
 
-/* ================= FIX AUTO ZOOM ON IMAGE CLICK ================= */
-.pelamin-image-clean,
-.pelamin-image-clean img,
-.pelamin-image-clean div,
-.coming-soon-placeholder {
-  touch-action: manipulation;  /* matikan double-tap zoom */
-  cursor: pointer;
+/* ================= FIX AUTO ZOOM ON MOBILE (CRITICAL) ================= */
+/* Prevent text size adjustment and double-tap zoom */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  touch-action: pan-x pan-y;
+}
+
+/* Ensure all interactive elements have minimum 16px font size to avoid zoom on focus */
+@media (max-width: 768px) {
+  button, .dropbtn, nav a, .whatsapp-btn-clean, .whatsapp-btn-large, .menu-toggle,
+  .pelamin-image-clean, .close-modal, a, .view-details, .package-btn {
+    font-size: 16px !important;
+    touch-action: manipulation;
+  }
+  .dropbtn, .whatsapp-btn-clean {
+    font-size: 16px !important;
+  }
+  .pelamin-price-clean {
+    font-size: 24px;
+  }
+  .info-list li {
+    font-size: 16px;
+  }
+}
+
+/* Disable zoom on all interactive elements */
+a, button, .dropbtn, .whatsapp-btn-clean, .whatsapp-btn-large, .menu-toggle,
+.pelamin-image-clean, .pelamin-image-clean img, .close-modal {
+  touch-action: manipulation;
+}
+
+/* Ensure images and containers don't trigger viewport rescale */
+img, .pelamin-image-clean, .coming-soon-placeholder {
+  max-width: 100%;
+  height: auto;
 }
 
 /* ================= RESPONSIVE ================= */
