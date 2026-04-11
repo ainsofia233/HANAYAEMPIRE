@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- FIXED VIEWPORT: prevents auto-zoom and scaling on mobile devices -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Candy Wall - Hanaya Empire</title>
 
 <!-- GOOGLE FONTS -->
@@ -12,6 +13,37 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <style>
+/* ================= FIX AUTO ZOOM ON MOBILE ================= */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  touch-action: pan-x pan-y;
+}
+
+/* Ensure all interactive elements have minimum 16px font size to avoid zoom on focus */
+@media (max-width: 768px) {
+  button, .dropbtn, nav a, .whatsapp-btn, .whatsapp-btn-large, .menu-toggle,
+  .candywall-image, .close-modal, a {
+    font-size: 16px !important;
+    touch-action: manipulation;
+  }
+  .candywall-price {
+    font-size: 26px !important;
+  }
+}
+
+/* Disable zoom on all interactive elements */
+a, button, .dropbtn, .whatsapp-btn, .whatsapp-btn-large, .menu-toggle,
+.candywall-image, .candywall-image img, .close-modal {
+  touch-action: manipulation;
+}
+
+/* Ensure images and containers don't trigger viewport rescale */
+img, .candywall-image {
+  max-width: 100%;
+  height: auto;
+}
+
 *{
   margin:0;
   padding:0;
