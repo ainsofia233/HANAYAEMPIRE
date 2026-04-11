@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bunga Telur & Hantaran - Hanaya Empire</title>
+  <!-- FIXED VIEWPORT: prevents auto-zoom and scaling on mobile devices -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Hantaran Lengkap - Hanaya Empire</title>
 
   <!-- GOOGLE FONTS -->
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
@@ -12,6 +13,34 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
+    /* ===== FIX AUTO ZOOM ON MOBILE ===== */
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: pan-x pan-y;
+    }
+
+    /* Ensure all interactive elements have minimum 16px font size to avoid zoom on focus */
+    @media (max-width: 768px) {
+      button, .dropbtn, nav a, .whatsapp-btn, .whatsapp-btn-large, .menu-toggle,
+      .gallery-item, .close-modal, a {
+        font-size: 16px !important;
+        touch-action: manipulation;
+      }
+    }
+
+    /* Disable zoom on all interactive elements */
+    a, button, .dropbtn, .whatsapp-btn, .whatsapp-btn-large, .menu-toggle,
+    .gallery-item, .gallery-image img, .close-modal {
+      touch-action: manipulation;
+    }
+
+    /* Ensure images and containers don't trigger viewport rescale */
+    img, .gallery-image {
+      max-width: 100%;
+      height: auto;
+    }
+
     /* ===== GLOBAL SAME AS ORIGINAL (makeup page theme) ===== */
     *{
       margin:0;
@@ -198,9 +227,9 @@
       display: block;
     }
 
-    /* ===== PAGE HEADER (now using makeup theme gradient: pink/rose tones) ===== */
+    /* ===== PAGE HEADER (makeup theme gradient) ===== */
     .page-header {
-      background: linear-gradient(135deg, #f3d9e4, #e8c1d0); /* same as makeup page */
+      background: linear-gradient(135deg, #f3d9e4, #e8c1d0);
       padding: 80px 20px 60px;
       text-align: center;
       position: relative;
@@ -247,33 +276,7 @@
       padding: 60px 20px;
     }
 
-    .section-header {
-      text-align: center;
-      margin-bottom: 60px;
-    }
-
-    .section-header h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 40px;
-      color: #5a3d5a;
-      margin-bottom: 15px;
-      position: relative;
-      display: inline-block;
-    }
-
-    .section-header h2::after {
-      content: '';
-      position: absolute;
-      width: 100px;
-      height: 4px;
-      background: #b084b7;
-      bottom: -12px;
-      left: 50%;
-      transform: translateX(-50%);
-      border-radius: 2px;
-    }
-
-    /* ===== INFO BOX (SINGLE KOTAK INFO) ===== */
+    /* ===== INFO BOX (SINGLE KOTAK INFO with multiple prices) ===== */
     .info-box-wrapper {
       display: flex;
       justify-content: center;
@@ -289,7 +292,7 @@
       box-shadow: 0 20px 40px rgba(0,0,0,0.08);
       transition: transform 0.4s, box-shadow 0.4s;
       border: 2px solid #f0e6f2;
-      text-align: center;
+      text-align: left;  /* align left for better list reading */
     }
 
     .package-card.single-info:hover {
@@ -301,31 +304,48 @@
       font-family: 'Playfair Display', serif;
       font-size: 34px;
       color: #5a3d5a;
-      margin-bottom: 20px;
+      margin-bottom: 25px;
+      text-align: center;
     }
 
-    .package-desc {
-      font-size: 17px;
-      color: #7a5a7a;
-      margin-bottom: 20px;
-      line-height: 1.8;
+    .hantaran-list {
+      margin: 25px 0 20px;
     }
 
-    .package-price {
-      font-size: 36px;
-      font-weight: 700;
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px dashed #e0cfe0;
+      font-size: 18px;
+    }
+
+    .list-item:last-child {
+      border-bottom: none;
+    }
+
+    .item-name {
+      color: #5a3d5a;
+      font-weight: 500;
+    }
+
+    .item-price {
       color: #b084b7;
-      margin: 20px 0 15px;
+      font-weight: 700;
+      font-size: 20px;
     }
 
     .info-note {
       color: #7a5a7a;
       font-size: 16px;
-      margin-bottom: 30px;
+      margin: 30px 0 25px;
       background: #faf2fd;
-      padding: 10px 20px;
+      padding: 12px 20px;
       border-radius: 40px;
       display: inline-block;
+      text-align: center;
+      width: auto;
     }
 
     .whatsapp-btn {
@@ -344,6 +364,9 @@
       border: none;
       cursor: pointer;
       box-shadow: 0 5px 20px rgba(37, 211, 102, 0.25);
+      width: 100%;
+      max-width: 350px;
+      margin: 0 auto;
     }
 
     .whatsapp-btn:hover {
@@ -352,7 +375,7 @@
       box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
     }
 
-    /* ===== GALLERY SECTION (CONTOH GAMBAR) ===== */
+    /* ===== GALLERY SECTION (CONTOH GAMBAR HANTARAN) ===== */
     .gallery-section {
       margin-top: 20px;
     }
@@ -595,7 +618,6 @@
       .gallery-grid { grid-template-columns: repeat(2, 1fr); }
       .package-card.single-info { padding: 30px 20px; }
       .package-card.single-info h3 { font-size: 30px; }
-      .package-price { font-size: 32px; }
     }
 
     @media(max-width: 640px){
@@ -617,7 +639,7 @@
 <!-- MODAL GAMBAR -->
 <div id="imageModal" class="image-modal">
   <span class="close-modal">&times;</span>
-  <img class="modal-content" id="modalImage" alt="Gambar Bunga Telur">
+  <img class="modal-content" id="modalImage" alt="Gambar Hantaran">
 </div>
 
 <!-- NAVIGASI (hamburger included) -->
@@ -636,7 +658,7 @@
     <div class="dropdown" id="pelaminDropdown">
       <button class="dropbtn">Catalogue Set Pelamin <i class="fas fa-chevron-down"></i></button>
       <div class="dropdown-content">
-        <a href="pelamin_ekslusif.html">Pelamin Eksklusif</a>
+          <a href="pelamin_ekslusif.html">Pelamin Eksklusif</a>
         <a href="pelamin_tunang.html">Pelamin Tunang</a>
         <a href="pelamin_mini.html">Pelamin Mini</a>
         <a href="pelamin_klasik.html">Pelamin Klasik</a>
@@ -658,8 +680,9 @@
     <div class="dropdown" id="hantaranDropdown">
       <button class="dropbtn">Hantaran & Bunga Telur<i class="fas fa-chevron-down"></i></button>
       <div class="dropdown-content">
-        <a href="dulang_hantaran.html">Hantaran Lengkap</a>
-        <a href="bunga_telur.html" class="active">Bunga Telur</a> <!-- active page -->
+        <!-- active set to Hantaran Lengkap for this page -->
+        <a href="dulang_hantaran.html" class="active">Hantaran Lengkap</a>
+        <a href="bunga_telur.html">Bunga Telur</a>
       </div>
     </div>
     
@@ -670,60 +693,124 @@
   </div>
 </nav>
 
-<!-- HEADER BUNGA TELUR (now with makeup theme gradient) -->
+<!-- HEADER HANTARAN -->
 <header class="page-header">
   <div class="page-header-content">
-    <h1>Bunga Telur Eksklusif</h1>
-    <p>Pelbagai rekaan tradisional & moden untuk hari bahagia anda</p>
+    <h1>Hantaran Lengkap</h1>
+    <p>Set hantaran tradisional & moden, dihias eksklusif untuk anda</p>
   </div>
 </header>
 
 <!-- MAIN CONTENT -->
 <main class="main-content">
 
-  <!-- SATU KOTAK INFO (dengan harga) - Gambar dan kotak info diasingkan -->
+  <!-- SATU KOTAK INFO (dengan senarai harga) - Gambar dan kotak info diasingkan -->
   <div class="info-box-wrapper">
     <div class="package-card single-info">
-      <h3> Bunga Telur Premium</h3>
-      <div class="package-desc">
-       Bunga telur dengan sentuhan elegan, dihias bersama bekas emas mewah dan sesuai untuk majlis pertunangan & perkahwinan. Tersedia pelbagai warna dan tema. 
-      </div>
-      <div class="package-price">RM 3.00 / Pcs</div>
-      <div class="info-note">✓ Design bebas pilih </div>
-      <a href="https://wa.me/60132169055?text=Saya%20berminat%20dengan%20Bunga%20Telur%20Premium%20Hanaya%20Empire.%20Boleh%20saya%20dapatkan%20maklumat%20lanjut%3F" target="_blank" class="whatsapp-btn">
+      <h3>Senarai Hantaran</h3>
+      
+      <div class="hantaran-list">
+        <!-- item 1: sireh original -->
+        <div class="list-item">
+          <span class="item-name">Sireh Junjung (asli / original)</span>
+          <span class="item-price">RM30</span>
+        </div>
+        <!-- item 2: sireh fake -->
+        <div class="list-item">
+          <span class="item-name">Sireh Junjung (fake / plastik)</span>
+          <span class="item-price">RM25</span>
+        </div>
+         <div class="list-item">
+          <span class="item-name">Sewa Hantaran : 5 dulang </span>
+          <span class="item-price">RM15 per dulang</span>
+        </div>
+        <div class="list-item">
+          <span class="item-name">Beli Hantaran </span>
+          <span class="item-price">RM 25-35 per dulang / kotak</span>
+        </div>
+        
+
+
+      <div class="info-note">✓ Hiasan tambahan boleh dipilih  |  ✓ Free charge gubahan</div>
+      
+      <a href="https://wa.me/60132169055?text=Saya%20berminat%20dengan%20set%20hantaran%20Hanaya%20Empire.%20Boleh%20saya%20dapatkan%20katalog%20dan%20maklumat%20lanjut%3F" target="_blank" class="whatsapp-btn">
         <i class="fab fa-whatsapp"></i> Tempah / Tanya Harga
       </a>
     </div>
   </div>
-
-  <!-- GALERI CONTOH GAMBAR BUNGA TELUR (Koleksi) - ASING DARI KOTAK INFO -->
-  <div class="gallery-section">
-    <h2 class="gallery-title">Koleksi Contoh Bunga Telur</h2>
-    <div class="gallery-grid">
-
-      <!-- Gambar 1 (placeholder picsum) -->
-      <div class="gallery-item" onclick="openModal('HANTARAN&BUNGA/hantaran1.jpg')">
-        <div class="gallery-image">
-          <img src="HANTARAN&BUNGA/hantaran1.jpg" alt="Bunga Telur Klasik">
-        </div>
-        <div class="gallery-caption">Bunga Telur Klasik Merah</div>
-      </div>
-
-      <!-- Gambar 2 -->
-      <div class="gallery-item" onclick="openModal('HANTARAN&BUNGA/hantaran_2.jpg')">
-        <div class="gallery-image">
-          <img src="HANTARAN&BUNGA/hantaran_2.jpg" alt="Bunga Telur Renda">
-        </div>
-        <div class="gallery-caption">Bunga Telur Klasik Biru</div>
-      </div>
-    </div>
   </div>
 
-  <!-- WHATSAPP CTA BESAR (untuk Bunga Telur) -->
+  <!-- GALERI CONTOH GAMBAR HANTARAN (Koleksi) - ASING DARI KOTAK INFO -->
+  <div class="gallery-section">
+    <h2 class="gallery-title">Koleksi Contoh Hantaran</h2>
+    <div class="gallery-grid">
+
+      <!-- Gambar 1 (menggunakan path yang diberikan) -->
+      <div class="gallery-item" onclick="openModal('HANTARAN&BUNGA/hantaran.jpg')">
+        <div class="gallery-image">
+          <img src="HANTARAN&BUNGA/hantaran.jpg" alt="Set Hantaran Merah">
+        </div>
+        <div class="gallery-caption">Set Hantaran Sireh Junjung</div>
+      </div>
+
+       <!-- Gambar 2 (menggunakan path yang diberikan) -->
+      <div class="gallery-item" onclick="openModal('HANTARAN&BUNGA/hantaran_1.jpg')">
+        <div class="gallery-image">
+          <img src="HANTARAN&BUNGA/hantaran_1.jpg" alt="Set Hantaran Merah">
+        </div>
+        <div class="gallery-caption">Set Hantaran</div>
+      </div>
+
+       <!-- Gambar 3 (menggunakan path yang diberikan) -->
+      <div class="gallery-item" onclick="openModal('HANTARAN&BUNGA/hantaran_4.jpg')">
+        <div class="gallery-image">
+          <img src="HANTARAN&BUNGA/hantaran_4.jpg" alt="Set Hantaran Merah">
+        </div>
+        <div class="gallery-caption">Set Hantaran</div>
+      </div>
+
+       <!-- Gambar 4 (menggunakan path yang diberikan) -->
+      <div class="gallery-item" onclick="openModal('HANTARAN&BUNGA/hantaran_5.jpg')">
+        <div class="gallery-image">
+          <img src="HANTARAN&BUNGA/hantaran_5.jpg" alt="Set Hantaran Merah">
+        </div>
+        <div class="gallery-caption">Set Hantaran</div>
+      </div>
+
+
+       <!-- Gambar 5 (menggunakan path yang diberikan) -->
+      <div class="gallery-item" onclick="openModal('HANTARAN&BUNGA/hantaran_6.jpg')">
+        <div class="gallery-image">
+          <img src="HANTARAN&BUNGA/hantaran_6.jpg" alt="Set Hantaran Merah">
+        </div>
+        <div class="gallery-caption">Set Hantaran</div>
+      </div>
+
+      <!-- Gambar 6 (menggunakan path yang diberikan) -->
+      <div class="gallery-item" onclick="openModal('HANTARAN&BUNGA/hantaran_7.jpg')">
+        <div class="gallery-image">
+          <img src="HANTARAN&BUNGA/hantaran_7.jpg" alt="Set Hantaran Merah">
+        </div>
+        <div class="gallery-caption">Set Hantaran</div>
+      </div>
+
+      <!-- Gambar 7 (menggunakan path yang diberikan) -->
+      <div class="gallery-item" onclick="openModal('HANTARAN&BUNGA/hantaran_8.jpg')">
+        <div class="gallery-image">
+          <img src="HANTARAN&BUNGA/hantaran_8.jpg" alt="Set Hantaran Merah">
+        </div>
+        <div class="gallery-caption">Set Hantaran</div>
+      </div>
+
+    </div>
+  </div>
+  </main>
+
+  <!-- WHATSAPP CTA BESAR (untuk Hantaran) -->
   <section class="whatsapp-cta">
-    <h3>Bunga Telur Impian Untuk Hari Istimewa</h3>
-    <p>Untuk tempahan — whatsapp kami sekarang!</p>
-    <a href="https://wa.me/60132169055?text=Saya%20berminat%20dengan%20koleksi%20Bunga%20Telur%20Hanaya%20Empire.%20Boleh%20saya%20dapatkan%20maklumat%20lanjut%20dan%20senarai%20harga%3F" target="_blank" class="whatsapp-btn-large">
+    <h3>Hantaran Impian Untuk Hari Istimewa</h3>
+    <p>Konsultasi percuma & tempahan — whatsapp kami sekarang!</p>
+    <a href="https://wa.me/60132169055?text=Saya%20berminat%20dengan%20koleksi%20hantaran%20Hanaya%20Empire.%20Boleh%20saya%20dapatkan%20maklumat%20lanjut%20dan%20senarai%20harga%3F" target="_blank" class="whatsapp-btn-large">
       <i class="fab fa-whatsapp"></i> WhatsApp Sekarang
     </a>
   </section>
@@ -732,7 +819,7 @@
 
 <footer>
   © 2026 Hanaya Empire. All Rights Reserved.
-  <p style="margin-top: 15px; font-size: 16px;">Crafting memorable moments since September 2022</p>
+ <p style="margin-top: 15px; font-size: 16px;">Crafting memorable moments since September 2022</p>
 </footer>
 
 <script>
@@ -759,7 +846,7 @@
     if (e.key === 'Escape') closeModal();
   });
 
-  // ===== MOBILE NAVIGATION (same as original, ensures hamburger works) =====
+  // ===== MOBILE NAVIGATION (same as original) =====
   const menuToggle = document.getElementById('menuToggle');
   const navContainer = document.getElementById('navContainer');
   const overlay = document.getElementById('overlay');
