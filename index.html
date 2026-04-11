@@ -639,8 +639,27 @@ footer{
 .card img,
 .package-card img,
 .hero img {
-  touch-action: manipulation;  /* matikan double-tap zoom pada imej */
+  touch-action: manipulation;  
   cursor: pointer;
+}
+  /* ===== FIX AUTO ZOOM & MOBILE ===== */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  touch-action: manipulation;
+}
+
+/* Elak zoom bila tap */
+a, button {
+  touch-action: manipulation;
+}
+
+/* Pastikan semua element tak terlebih width */
+* {
+  max-width: 100%;
 }
 </style>
 </head>
