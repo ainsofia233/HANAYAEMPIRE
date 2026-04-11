@@ -903,23 +903,31 @@ img, .package-img, .catalogue-image {
   </div>
 </div>
 
-<!-- CATALOGUE SECTION -->
+<!-- CATALOGUE SECTION (modified: view details buttons now link to respective pages) -->
 <section id="catalogue">
   <div class="section-title">
     <h2>Wedding Catalogue</h2>
     <p>وليمة العروس - Your dream wedding, beautifully realized</p>
   </div>
   <div class="catalogue">
-    <!-- MODIFIED: Set Pelamin card - button now opens all pelamin packages modal -->
+    <!-- Set Pelamin -> opens modal with all pelamin packages -->
     <div class="card"><img src="PELAMIN/exclusive_1500.jpg" alt="Set Pelamin" class="catalogue-image"><div class="card-content"><h3>Set Pelamin</h3><button class="view-details" onclick="showAllPelaminPackages()"><i class="fas fa-th-large"></i> View Details</button></div></div>
-    <div class="card"><img src="IMAGES/display1.jpg" alt="Busana Pengantin" class="catalogue-image"><div class="card-content"><h3>Busana Pengantin</h3><button class="view-details" onclick="openModal('IMAGES/display1.jpg', 'Busana Pengantin Eksklusif')"><i class="fas fa-search"></i> View Details</button></div></div>
-    <div class="card"><img src="IMAGES/cndy.jpg" alt="Candy Wall" class="catalogue-image"><div class="card-content"><h3>Candy Wall</h3><button class="view-details" onclick="openModal('IMAGES/cndy.jpg', 'Candy Wall Dekorasi')"><i class="fas fa-search"></i> View Details</button></div></div>
-    <div class="card"><img src="DESERT_TABLE/makan_350.jpg" alt="Desert Table" class="catalogue-image"><div class="card-content"><h3>Desert Table & Set Makan Beradab</h3><button class="view-details" onclick="openModal('DESERT_TABLE/makan_350.jpg', 'Desert Table & Set Makan Beradab')"><i class="fas fa-search"></i> View Details</button></div></div>
-    <div class="card"><img src="KHEMAH/khemah_3.jpg" alt="Khemah" class="catalogue-image"><div class="card-content"><h3>Pakej Khemah</h3><button class="view-details" onclick="openModal('KHEMAH/khemah_3.jpg', 'Khemah')"><i class="fas fa-search"></i> View Details</button></div></div>
-    <div class="card"><img src="MAKEUP/nikah_3.jpg" alt="Makeup" class="catalogue-image"><div class="card-content"><h3>Pakej Makeup</h3><button class="view-details" onclick="openModal('MAKEUP/nikah_3.jpg', 'Makeup')"><i class="fas fa-search"></i> View Details</button></div></div>
-    <div class="card"><img src="HANTARAN&BUNGA/hantaran.jpg" alt="Hantaran & Bunga Telur" class="catalogue-image"><div class="card-content"><h3>Hantaran</h3><button class="view-details" onclick="openModal('HANTARAN&BUNGA/hantaran.jpg', 'Hantaran & Bunga Telur')"><i class="fas fa-search"></i> View Details</button></div></div>
-    <div class="card"><img src="IMAGES/welcome _board.png" alt="Welcome Board" class="catalogue-image"><div class="card-content"><h3>Welcome Board</h3><button class="view-details" onclick="openModal('IMAGES/welcome _board.png', 'Welcome Board')"><i class="fas fa-search"></i> View Details</button></div></div>
-    <div class="card"><img src="HANTARAN&BUNGA/hantaran1.jpg" alt="Bunga Telur" class="catalogue-image"><div class="card-content"><h3>Bunga Telur</h3><button class="view-details" onclick="openModal('HANTARAN&BUNGA/hantaran1.jpg', 'Bunga Telur')"><i class="fas fa-search"></i> View Details</button></div></div>
+    <!-- Busana Pengantin -> busana_pengantin.html -->
+    <div class="card"><img src="IMAGES/display1.jpg" alt="Busana Pengantin" class="catalogue-image"><div class="card-content"><h3>Busana Pengantin</h3><button class="view-details" onclick="window.location.href='busana_pengantin.html'"><i class="fas fa-chevron-right"></i> View Details</button></div></div>
+    <!-- Candy Wall -> candywall.html -->
+    <div class="card"><img src="IMAGES/cndy.jpg" alt="Candy Wall" class="catalogue-image"><div class="card-content"><h3>Candy Wall</h3><button class="view-details" onclick="window.location.href='candywall.html'"><i class="fas fa-chevron-right"></i> View Details</button></div></div>
+    <!-- Desert Table & Set Makan Beradab -> desert_table.html (main desert page) -->
+    <div class="card"><img src="DESERT_TABLE/makan_350.jpg" alt="Desert Table" class="catalogue-image"><div class="card-content"><h3>Desert Table & Set Makan Beradab</h3><button class="view-details" onclick="window.location.href='desert_table.html'"><i class="fas fa-chevron-right"></i> View Details</button></div></div>
+    <!-- Khemah -> khemah.html -->
+    <div class="card"><img src="KHEMAH/khemah_3.jpg" alt="Khemah" class="catalogue-image"><div class="card-content"><h3>Pakej Khemah</h3><button class="view-details" onclick="window.location.href='khemah.html'"><i class="fas fa-chevron-right"></i> View Details</button></div></div>
+    <!-- Makeup -> makeup.html -->
+    <div class="card"><img src="MAKEUP/nikah_3.jpg" alt="Makeup" class="catalogue-image"><div class="card-content"><h3>Pakej Makeup</h3><button class="view-details" onclick="window.location.href='makeup.html'"><i class="fas fa-chevron-right"></i> View Details</button></div></div>
+    <!-- Hantaran -> dulang_hantaran.html (Hantaran Lengkap) -->
+    <div class="card"><img src="HANTARAN&BUNGA/hantaran.jpg" alt="Hantaran & Bunga Telur" class="catalogue-image"><div class="card-content"><h3>Hantaran</h3><button class="view-details" onclick="window.location.href='dulang_hantaran.html'"><i class="fas fa-chevron-right"></i> View Details</button></div></div>
+    <!-- Welcome Board -> no page, show alert -->
+    <div class="card"><img src="IMAGES/welcome _board.png" alt="Welcome Board" class="catalogue-image"><div class="card-content"><h3>Welcome Board</h3><button class="view-details" onclick="alert('Halaman untuk Welcome Board belum tersedia. Sila hubungi kami untuk maklumat lanjut.')"><i class="fas fa-info-circle"></i> View Details</button></div></div>
+    <!-- Bunga Telur -> bunga_telur.html -->
+    <div class="card"><img src="HANTARAN&BUNGA/hantaran1.jpg" alt="Bunga Telur" class="catalogue-image"><div class="card-content"><h3>Bunga Telur</h3><button class="view-details" onclick="window.location.href='bunga_telur.html'"><i class="fas fa-chevron-right"></i> View Details</button></div></div>
   </div>
 </section>
 
@@ -980,6 +988,7 @@ document.addEventListener('keydown', function(e) {
   }
 });
 
+// Make catalogue images also open modal (original behaviour)
 document.querySelectorAll('.catalogue-image').forEach(img => {
   img.addEventListener('click', function() { openModal(this.src, this.alt); });
 });
@@ -989,7 +998,7 @@ document.querySelectorAll('.package-img').forEach(img => {
   }
 });
 
-// ========== NEW: SHOW ALL PELAMIN PACKAGES (EKSKLUSIF hingga BACKDROP AKIKAH) ==========
+// ========== SHOW ALL PELAMIN PACKAGES (EKSKLUSIF hingga BACKDROP AKIKAH) ==========
 function showAllPelaminPackages() {
   let overlay = document.getElementById('pelaminModalOverlay');
   if (!overlay) {
@@ -1001,7 +1010,6 @@ function showAllPelaminPackages() {
             <button class="close-pelamin-modal" id="closePelaminModalBtn">&times;</button>
           </div>
           <div class="pelamin-grid" id="pelaminGrid">
-            <!-- Eksklusif -->
             <a href="pelamin_ekslusif.html" class="pelamin-item">
               <div class="pelamin-icon"><i class="fas fa-crown"></i></div>
               <div class="pelamin-info"><h4>Pelamin Eksklusif</h4><p>Rekaan mewah & elegan, hiasan premium untuk majlis grand.</p><span class="pelamin-link-btn">Lihat Pakej <i class="fas fa-arrow-right"></i></span></div>
@@ -1012,7 +1020,7 @@ function showAllPelaminPackages() {
             </a>
             <a href="pelamin_mini.html" class="pelamin-item">
               <div class="pelamin-icon"><i class="fas fa-compact-disc"></i></div>
-              <div class="pelamin-info"><h4>Pelamin Mini</h4><p> stylish & mesra bajet untuk dekorasi kecil.</p><span class="pelamin-link-btn">Lihat Pakej <i class="fas fa-arrow-right"></i></span></div>
+              <div class="pelamin-info"><h4>Pelamin Mini</h4><p>Kompak, stylish & mesra bajet untuk dekorasi kecil.</p><span class="pelamin-link-btn">Lihat Pakej <i class="fas fa-arrow-right"></i></span></div>
             </a>
             <a href="pelamin_klasik.html" class="pelamin-item">
               <div class="pelamin-icon"><i class="fas fa-landmark"></i></div>
