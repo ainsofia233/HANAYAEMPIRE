@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- FIXED VIEWPORT: prevents auto-zoom and scaling on mobile devices -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Makan Beradab - Hanaya Empire</title>
 
 <!-- GOOGLE FONTS -->
@@ -26,6 +27,37 @@ body{
   scroll-behavior: smooth;
   font-size: 16px;
   overflow-x: hidden;
+}
+
+/* ================= FIX AUTO ZOOM ON MOBILE ================= */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  touch-action: pan-x pan-y;
+}
+
+/* Ensure all interactive elements have minimum 16px font size to avoid zoom on focus */
+@media (max-width: 768px) {
+  button, .dropbtn, nav a, .whatsapp-btn-clean, .whatsapp-btn-large, .menu-toggle,
+  .pelamin-image-clean, .close-modal, a {
+    font-size: 16px !important;
+    touch-action: manipulation;
+  }
+  .pelamin-price-clean {
+    font-size: 24px;
+  }
+}
+
+/* Disable zoom on all interactive elements */
+a, button, .dropbtn, .whatsapp-btn-clean, .whatsapp-btn-large, .menu-toggle,
+.pelamin-image-clean, .pelamin-image-clean img, .close-modal {
+  touch-action: manipulation;
+}
+
+/* Ensure images and containers don't trigger viewport rescale */
+img, .pelamin-image-clean {
+  max-width: 100%;
+  height: auto;
 }
 
 /* ================= NAV ================= */
