@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<!-- FIXED VIEWPORT: prevents auto-zoom & scaling changes on mobile -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Hanaya Empire | Wedding Decor & Exclusive Packages</title>
 
 <!-- GOOGLE FONTS -->
@@ -611,7 +612,7 @@ footer{
   .packages-grid { grid-template-columns: repeat(2, 1fr); gap: 30px; }
   .package-title { font-size: 22px; }
   .package-price { font-size: 18px; }
-  .package-img { height: 280px; } /* pada tablet, tinggi dikurangkan sedikit tetapi masih besar */
+  .package-img { height: 280px; }
 }
 
 @media(max-width: 640px){
@@ -633,33 +634,65 @@ footer{
   .package-img { height: 240px; }
 }
 
-/* ========== FIX AUTO ZOOM ON IMAGE CLICK ========== */
-.package-img,
-.catalogue-image,
-.card img,
-.package-card img,
-.hero img {
-  touch-action: manipulation;  
-  cursor: pointer;
-}
-  /* ===== FIX AUTO ZOOM & MOBILE ===== */
+/* ========== FIX AUTO ZOOM ON MOBILE (CRITICAL FIX) ========== */
+/* Prevent any auto-zoom or viewport shift caused by small font sizes on interactive elements */
 html {
   -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  touch-action: pan-x pan-y; /* prevents double-tap zoom on container but allows scroll */
 }
 
 body {
   overflow-x: hidden;
-   overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* Elak zoom bila tap */
-a, button {
-  overflow-x: hidden;
+/* Ensure all interactive elements have minimum 16px font-size on mobile devices */
+@media (max-width: 768px) {
+  button, .dropbtn, nav a, .package-btn, .view-details, .hero a, 
+  .menu-toggle, .dropdown-content a, [onclick], .package-img, .catalogue-image, .card img {
+    font-size: 16px !important;
+    touch-action: manipulation;  /* eliminates double-tap zoom on these elements */
+  }
+  /* Specifically for dropdown buttons and nav links to prevent zoom on tap */
+  .dropbtn, nav a, .package-btn, .view-details {
+    font-size: 16px !important;
+  }
+  /* fix for any potential small text in modals/buttons */
+  .close-modal {
+    font-size: 40px;
+  }
+  /* ensure hero paragraph text does not cause zoom (already 16px) */
+  .hero p {
+    font-size: 16px;
+  }
 }
 
-/* Pastikan semua element tak terlebih width */
-* {
+/* For any hidden inputs or potential form elements (none exist but safe) */
+input, select, textarea, button {
+  font-size: 16px;
+}
+
+/* additional touch-action for all clickable items to disable zoom on double-tap */
+a, button, .dropbtn, .package-btn, .view-details, .menu-toggle, .card img, .package-img {
+  touch-action: manipulation;
+}
+
+/* ensures that images and interactive elements don't trigger viewport rescale */
+img, .package-img, .catalogue-image {
   max-width: 100%;
+  height: auto;
+}
+
+/* Prevent zoom when focusing on any element (especially for accessibility) */
+:focus {
+  outline: none;
+}
+
+/* stabilize viewport for all devices */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 </style>
 </head>
@@ -765,9 +798,9 @@ a, button {
       </div>
     </div>
 
-     <!-- Package 1: Pelamin + Makan Beradab -->
+     <!-- Package 2: Pelamin + Makan Beradab (duplicate as per original) -->
     <div class="package-card">
-      <img class="package-img" src="IMAGES/pakej2.png" alt="Pakej Pelamin & Makan Beradab" onclick="openModal(this.src, this.alt)">
+      <img class="package-img" src="IMAGES/pakej2.png" alt="Pakej Pelamin & Makan Beradab Premium" onclick="openModal(this.src, this.alt)">
       <div class="package-info">
         <h3 class="package-title">Pelamin & Makan Beradab</h3>
         <p class="package-desc">Set pelamin lengkap + meja makan beradab elegan bersama hiasan stage hantaran dan bantal nikah.</p>
@@ -776,7 +809,7 @@ a, button {
       </div>
     </div>
   </div>
-  
+</section>
 
 <!-- FOOTER -->
 <footer>
@@ -816,9 +849,7 @@ document.querySelectorAll('.catalogue-image').forEach(img => {
 });
 
 // Untuk gambar dalam pakej (sudah ada onclick di HTML, tapi pastikan juga jika ada tambahan)
-// Kita juga tambah event listener untuk semua .package-img (sebagai langkah berjaga-jaga)
 document.querySelectorAll('.package-img').forEach(img => {
-  // Jika belum ada onclick, kita tambah. Tapi di HTML sudah ada onclick, jadi biar saja.
   if (!img.hasAttribute('onclick')) {
     img.addEventListener('click', function() { openModal(this.src, this.alt); });
   }
